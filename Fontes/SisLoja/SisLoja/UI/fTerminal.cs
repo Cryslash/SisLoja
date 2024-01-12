@@ -83,7 +83,6 @@ namespace SisLoja.UI
                     {
                         tbResult.Text = decoded;
                         qrcode = decoded;
-                    
                     Carregar_Dados_Produto(qrcode);
                     }
             }
@@ -142,7 +141,7 @@ namespace SisLoja.UI
             {
                 int number = 18;
                 int X = 127;
-                //Criando panel com aa cores disponiveis
+                //Criando panel com as cores disponiveis
                 Panel p = new Panel();
                 p.Name = row["Cor"].ToString();
                 p.Size = new Size(48,48);

@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Krypton.Toolkit;
+using Microsoft.VisualBasic.Logging;
 
 namespace SisLoja.UI
 {
@@ -21,6 +22,8 @@ namespace SisLoja.UI
         public static modeloVenda dadosvenda = new modeloVenda();
         List<modeloListaDeProdutos> listaprodutos = new List<modeloListaDeProdutos>();
         bool locked = false;
+        CfgBLL cfgBLL = new CfgBLL();
+        modeloCFG cfg = new modeloCFG();
 
         //variáveis
         public static int numitens, ConfirmaPagamento, numparcelas;
@@ -306,12 +309,7 @@ namespace SisLoja.UI
             popupCliente.Show();
             popupCliente.ktbNome.Focus();
         }
-
-        private void kbnDesconto_Click(object sender, EventArgs e)
-        {
-
-        }
-
+       
         private void kbnTipoPagamento_Click(object sender, EventArgs e)
         {
             dtProdutos.Visible = false;
@@ -375,41 +373,44 @@ namespace SisLoja.UI
 
         private void ImprimirCupom()
         {
+            cfg = cfgBLL.Ler_CFG_DAL();
+
             using (var doc = new System.Drawing.Printing.PrintDocument())
             {
-                doc.PrinterSettings.PrinterName = "Microsoft Print to PDF";
+                //doc.PrinterSettings.PrinterName = "Microsoft Print to PDF";
+                doc.PrinterSettings.PrinterName = cfg.Impressora;
                 doc.PrintPage += PrintPage;
                 doc.Print();
             }
         }
-
+        int altura = 325;
         private void PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
         {
-
             StringBuilder cupomBuilder = new StringBuilder();
-            cupomBuilder.AppendLine("BeautyMoon Calçados");
+            string nome = "BeautyMoon Calçados"; 
+            cupomBuilder.AppendLine("\x1B|bC" + nome + "\x1B|N");
             cupomBuilder.AppendLine("Mercado Central de Maranguape - Box:xx");
-            cupomBuilder.AppendLine("Whatsapp:  (85) XXXXX-XXXX");
-            //cupomBuilder.AppendLine("@BeautyMoonCalçados");
+            //cupomBuilder.AppendLine("Whatsapp:  (85) XXXXX-XXXX");
+            cupomBuilder.AppendLine("Instagram:   @BeautyMoonCalçados");
             cupomBuilder.AppendLine("Data/Hora: " + DateTime.Now.ToShortDateString() + " " + DateTime.Now.ToShortTimeString());
             if (cliente.Id == 1)
                 cupomBuilder.AppendLine("Cliente: Não informado!");
             else
                 cupomBuilder.AppendLine("Cliente: " + cliente.Id + " - " + cliente.Nome);
             cupomBuilder.AppendLine("Venda N.°: " + dadosvenda.Id);
-            cupomBuilder.AppendLine(new string('-', 48)); // Linha separadora
-            cupomBuilder.AppendLine("Cód.   Barras   -   Produto   -  Preço  -   Qtd.");
+            cupomBuilder.AppendLine(new string('-', 60)); // Linha separadora
+            cupomBuilder.AppendLine("Cód.   Barras   -   Produto   -  Qtd.  -   Preço");
 
             foreach (DataGridViewRow row in dtProdutos.Rows)
             {
                 string produto = row.Cells[2].Value.ToString();
                 string quantidade = "1";
                 string preco = row.Cells[3].Value.ToString();
-                string linhaProduto = $"{produto}-R${preco} x{quantidade}";
+                string linhaProduto = $"{produto} x{quantidade}     R${preco}";
 
 
                 // Dividir a linha do produto em várias linhas com 48 caracteres
-                int maxCharactersPerLine = 48;
+                int maxCharactersPerLine = 39;
                 int startIndex = 0;
 
                 while (startIndex < linhaProduto.Length)
@@ -419,10 +420,10 @@ namespace SisLoja.UI
                     cupomBuilder.AppendLine(linhaParcial);
                     startIndex += charactersInLine;
                 }
-              
+                altura += 25;
             }
 
-            cupomBuilder.AppendLine(new string('-', 48)); // Linha separadora
+            cupomBuilder.AppendLine(new string('-', 60)); // Linha separadora
             cupomBuilder.AppendLine("Total:            R$ " + Convert.ToString(valortotal));
             if (dadosvenda.TipoPagamento == 1)
             {
@@ -453,8 +454,11 @@ namespace SisLoja.UI
             }
 
             cupomBuilder.AppendLine("");
+                        
+            string agradecimento = cfg.TextoRodape;
+            
+            //string agradecimento = "Obrigado e Volte Sempre!";
 
-            string agradecimento = "Obrigado e Volte Sempre!";
             int espacosAntes = (48 - agradecimento.Length) / 2;
             cupomBuilder.AppendLine(new string(' ', espacosAntes) + agradecimento);
 
@@ -463,6 +467,10 @@ namespace SisLoja.UI
             {
                 e.Graphics.DrawString(cupomBuilder.ToString(),font,brush,e.MarginBounds);
             }
+            Image logo;
+            //logo = Image.FromFile(@"C:\Users\cryst\Documents\Projetos\SistemaLoja\Assets\Images\logo3.png");
+            logo = Image.FromFile(cfg.Logo);
+            e.Graphics.DrawImage(logo,150,altura);
         }
     }
 }

@@ -40,6 +40,13 @@
             kryptonCustomPaletteBase1 = new Krypton.Toolkit.KryptonCustomPaletteBase(components);
             ktbPort = new Krypton.Toolkit.KryptonTextBox();
             kbtnSalvar = new Krypton.Toolkit.KryptonButton();
+            ktbTextoCupom = new Krypton.Toolkit.KryptonTextBox();
+            label4 = new Label();
+            ktbLogo = new Krypton.Toolkit.KryptonTextBox();
+            label5 = new Label();
+            kbtnLogo = new Krypton.Toolkit.KryptonButton();
+            label6 = new Label();
+            kbtnTerminal = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kcbPrinter).BeginInit();
@@ -71,7 +78,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 12.75F, FontStyle.Bold, GraphicsUnit.Point);
             label1.ForeColor = Color.FromArgb(37, 77, 113);
-            label1.Location = new Point(169, 373);
+            label1.Location = new Point(169, 341);
             label1.Name = "label1";
             label1.Size = new Size(106, 23);
             label1.TabIndex = 42;
@@ -80,7 +87,7 @@
             // pictureBox2
             // 
             pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
-            pictureBox2.Location = new Point(120, 364);
+            pictureBox2.Location = new Point(120, 332);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(32, 32);
             pictureBox2.SizeMode = PictureBoxSizeMode.CenterImage;
@@ -91,7 +98,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(120, 466);
+            label2.Location = new Point(120, 434);
             label2.Name = "label2";
             label2.Size = new Size(88, 21);
             label2.TabIndex = 44;
@@ -101,7 +108,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(120, 520);
+            label3.Location = new Point(120, 485);
             label3.Name = "label3";
             label3.Size = new Size(139, 42);
             label3.TabIndex = 45;
@@ -114,12 +121,12 @@
             kcbPrinter.DropDownHeight = 600;
             kcbPrinter.DropDownWidth = 121;
             kcbPrinter.IntegralHeight = false;
-            kcbPrinter.Location = new Point(282, 448);
+            kcbPrinter.Location = new Point(282, 416);
             kcbPrinter.MaxDropDownItems = 30;
             kcbPrinter.Name = "kcbPrinter";
             kcbPrinter.Palette = kryptonCustomPaletteBase1;
             kcbPrinter.PaletteMode = Krypton.Toolkit.PaletteMode.Custom;
-            kcbPrinter.Size = new Size(308, 39);
+            kcbPrinter.Size = new Size(325, 39);
             kcbPrinter.StateActive.ComboBox.Back.Color1 = Color.FromArgb(37, 77, 113);
             kcbPrinter.StateActive.ComboBox.Border.Color1 = Color.FromArgb(37, 77, 113);
             kcbPrinter.StateActive.ComboBox.Border.Color2 = Color.FromArgb(37, 77, 113);
@@ -170,7 +177,7 @@
             // 
             // ktbPort
             // 
-            ktbPort.Location = new Point(282, 526);
+            ktbPort.Location = new Point(282, 488);
             ktbPort.Name = "ktbPort";
             ktbPort.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
             ktbPort.Size = new Size(183, 36);
@@ -188,7 +195,7 @@
             // kbtnSalvar
             // 
             kbtnSalvar.Cursor = Cursors.Hand;
-            kbtnSalvar.Location = new Point(469, 592);
+            kbtnSalvar.Location = new Point(735, 617);
             kbtnSalvar.Name = "kbtnSalvar";
             kbtnSalvar.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
             kbtnSalvar.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
@@ -209,6 +216,128 @@
             kbtnSalvar.TabIndex = 48;
             kbtnSalvar.Values.Image = (Image)resources.GetObject("kbtnSalvar.Values.Image");
             kbtnSalvar.Values.Text = "Salvar";
+            kbtnSalvar.Click += kbtnSalvar_Click;
+            // 
+            // ktbTextoCupom
+            // 
+            ktbTextoCupom.Location = new Point(282, 157);
+            ktbTextoCupom.Name = "ktbTextoCupom";
+            ktbTextoCupom.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
+            ktbTextoCupom.Size = new Size(311, 36);
+            ktbTextoCupom.StateActive.Back.Color1 = Color.FromArgb(242, 241, 242);
+            ktbTextoCupom.StateActive.Border.Color1 = Color.FromArgb(224, 224, 224);
+            ktbTextoCupom.StateActive.Border.Color2 = Color.FromArgb(224, 224, 224);
+            ktbTextoCupom.StateActive.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbTextoCupom.StateActive.Border.Rounding = 20F;
+            ktbTextoCupom.StateActive.Content.Color1 = Color.FromArgb(51, 51, 51);
+            ktbTextoCupom.StateActive.Content.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            ktbTextoCupom.StateActive.Content.Padding = new Padding(10, 0, 10, 0);
+            ktbTextoCupom.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbTextoCupom.TabIndex = 50;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label4.Location = new Point(120, 172);
+            label4.Name = "label4";
+            label4.Size = new Size(100, 21);
+            label4.TabIndex = 49;
+            label4.Text = "Texto Cupom";
+            // 
+            // ktbLogo
+            // 
+            ktbLogo.Enabled = false;
+            ktbLogo.Location = new Point(282, 216);
+            ktbLogo.Name = "ktbLogo";
+            ktbLogo.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
+            ktbLogo.Size = new Size(446, 36);
+            ktbLogo.StateActive.Back.Color1 = Color.FromArgb(242, 241, 242);
+            ktbLogo.StateActive.Border.Color1 = Color.FromArgb(224, 224, 224);
+            ktbLogo.StateActive.Border.Color2 = Color.FromArgb(224, 224, 224);
+            ktbLogo.StateActive.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbLogo.StateActive.Border.Rounding = 20F;
+            ktbLogo.StateActive.Content.Color1 = Color.FromArgb(51, 51, 51);
+            ktbLogo.StateActive.Content.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            ktbLogo.StateActive.Content.Padding = new Padding(10, 0, 10, 0);
+            ktbLogo.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbLogo.StateDisabled.Back.Color1 = Color.FromArgb(242, 241, 242);
+            ktbLogo.StateDisabled.Border.Color1 = Color.FromArgb(242, 241, 242);
+            ktbLogo.StateDisabled.Border.Color2 = Color.FromArgb(242, 241, 242);
+            ktbLogo.StateDisabled.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbLogo.StateDisabled.Border.Rounding = 20F;
+            ktbLogo.TabIndex = 52;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label5.Location = new Point(120, 231);
+            label5.Name = "label5";
+            label5.Size = new Size(135, 21);
+            label5.TabIndex = 51;
+            label5.Text = "Endereço do Logo";
+            // 
+            // kbtnLogo
+            // 
+            kbtnLogo.Cursor = Cursors.Hand;
+            kbtnLogo.Location = new Point(735, 212);
+            kbtnLogo.Name = "kbtnLogo";
+            kbtnLogo.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
+            kbtnLogo.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
+            kbtnLogo.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
+            kbtnLogo.Size = new Size(121, 40);
+            kbtnLogo.StateCommon.Back.Color1 = Color.FromArgb(37, 77, 113);
+            kbtnLogo.StateCommon.Back.Color2 = Color.FromArgb(37, 77, 113);
+            kbtnLogo.StateCommon.Border.Color1 = Color.FromArgb(37, 77, 113);
+            kbtnLogo.StateCommon.Border.Color2 = Color.FromArgb(37, 77, 113);
+            kbtnLogo.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            kbtnLogo.StateCommon.Border.GraphicsHint = Krypton.Toolkit.PaletteGraphicsHint.AntiAlias;
+            kbtnLogo.StateCommon.Border.Rounding = 15F;
+            kbtnLogo.StateCommon.Content.Image.ImageV = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            kbtnLogo.StateCommon.Content.ShortText.Color1 = Color.White;
+            kbtnLogo.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
+            kbtnLogo.StateTracking.Back.Color1 = Color.FromArgb(80, 60, 90);
+            kbtnLogo.StateTracking.Back.Color2 = Color.FromArgb(80, 60, 90);
+            kbtnLogo.TabIndex = 53;
+            kbtnLogo.Values.Text = "Procurar";
+            kbtnLogo.Click += kbtnLogo_Click;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label6.Location = new Point(120, 573);
+            label6.Name = "label6";
+            label6.Size = new Size(127, 21);
+            label6.TabIndex = 54;
+            label6.Text = "Terminal QrCode";
+            // 
+            // kbtnTerminal
+            // 
+            kbtnTerminal.Cursor = Cursors.Hand;
+            kbtnTerminal.Location = new Point(282, 554);
+            kbtnTerminal.Name = "kbtnTerminal";
+            kbtnTerminal.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
+            kbtnTerminal.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
+            kbtnTerminal.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
+            kbtnTerminal.Size = new Size(121, 40);
+            kbtnTerminal.StateCommon.Back.Color1 = Color.FromArgb(37, 77, 113);
+            kbtnTerminal.StateCommon.Back.Color2 = Color.FromArgb(37, 77, 113);
+            kbtnTerminal.StateCommon.Border.Color1 = Color.FromArgb(37, 77, 113);
+            kbtnTerminal.StateCommon.Border.Color2 = Color.FromArgb(37, 77, 113);
+            kbtnTerminal.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            kbtnTerminal.StateCommon.Border.GraphicsHint = Krypton.Toolkit.PaletteGraphicsHint.AntiAlias;
+            kbtnTerminal.StateCommon.Border.Rounding = 15F;
+            kbtnTerminal.StateCommon.Content.Image.ImageV = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            kbtnTerminal.StateCommon.Content.ShortText.Color1 = Color.White;
+            kbtnTerminal.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
+            kbtnTerminal.StateTracking.Back.Color1 = Color.FromArgb(80, 60, 90);
+            kbtnTerminal.StateTracking.Back.Color2 = Color.FromArgb(80, 60, 90);
+            kbtnTerminal.TabIndex = 55;
+            kbtnTerminal.Values.Image = (Image)resources.GetObject("kbtnTerminal.Values.Image");
+            kbtnTerminal.Values.Text = "Abrir";
+            kbtnTerminal.Click += kbtnTerminal_Click;
             // 
             // fCfg
             // 
@@ -216,6 +345,13 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(1250, 680);
+            Controls.Add(kbtnTerminal);
+            Controls.Add(label6);
+            Controls.Add(kbtnLogo);
+            Controls.Add(ktbLogo);
+            Controls.Add(label5);
+            Controls.Add(ktbTextoCupom);
+            Controls.Add(label4);
             Controls.Add(kbtnSalvar);
             Controls.Add(ktbPort);
             Controls.Add(kcbPrinter);
@@ -248,5 +384,12 @@
         public Krypton.Toolkit.KryptonTextBox ktbPort;
         private Krypton.Toolkit.KryptonCustomPaletteBase kryptonCustomPaletteBase1;
         private Krypton.Toolkit.KryptonButton kbtnSalvar;
+        public Krypton.Toolkit.KryptonTextBox ktbTextoCupom;
+        private Label label4;
+        public Krypton.Toolkit.KryptonTextBox ktbLogo;
+        private Label label5;
+        private Krypton.Toolkit.KryptonButton kbtnLogo;
+        private Label label6;
+        private Krypton.Toolkit.KryptonButton kbtnTerminal;
     }
 }

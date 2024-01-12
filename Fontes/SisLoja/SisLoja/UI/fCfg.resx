@@ -166,4 +166,18 @@
         G2QAAAAASUVORK5CYII=
 </value>
   </data>
+  <data name="kbtnTerminal.Values.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        EwAACxMBAJqcGAAAATNJREFUSEvtlX0RwjAMxSdhEiYBCUhBAhImBSlIQAoORn5dHpd1oXT8zbt714y8
+        JG36wfDHISzLMhrPCU/uP1V2ph3xp3BBhrv775Wd4Yw/Bc5Vs1yNmtHDGJM+jRe38UlHDOgqoHE2llkb
+        JyMJYwGIBrxjPd0eOFdNGQlkrBNt2mWMWtBVoLTFyYwZtYK6XdLhA80CnAwFxuCbkeKRaletL6esCReW
+        mQKztbIam3YVcQsm0grYRG0kv+l+MGuoVUiz0Xu6PXBKFGwClTAWoGg6IU/XBw/K8N5Ms9EcalEkmxfb
+        Ih5fgTkJBCSMBeoNF3V7GQ8VYNxcNJeg+YSuFsUCgCJZgXgvsEHX+Vfi9LEDZoPZbfyahI7y78818G8V
+        iLZim09F8w8H+PeU2N9X8Mcew/AC++vkcIBADQYAAAAASUVORK5CYII=
+</value>
+  </data>
+  <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>72</value>
+  </metadata>
 </root>

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "YRl5w+qXGr9RkxAHP07flMdswQjagItp3StiHTEc8yEQB+OgM28Uvb36QGo0KqJ6iIpCGu2y1V2YtsWZONQ/gQ==",
+  "dgSpecHash": "NhthnzQpnRh7NeK4uYmkZBsfScIOrwNVb75HTg0YFFhiTM5xzmNUIWAo5C2MiTbFoXVAk3ZqhJFbtkBympeP0g==",
   "success": true,
   "projectFilePath": "C:\\Users\\cryst\\Documents\\Projetos\\SistemaLoja\\Fontes\\SisLoja\\SisLoja\\SisLoja.csproj",
   "expectedPackageFiles": [
@@ -8,7 +8,7 @@
     "C:\\Users\\cryst\\.nuget\\packages\\aforge.video\\2.2.5\\aforge.video.2.2.5.nupkg.sha512",
     "C:\\Users\\cryst\\.nuget\\packages\\aforge.video.directshow\\2.2.5\\aforge.video.directshow.2.2.5.nupkg.sha512",
     "C:\\Users\\cryst\\.nuget\\packages\\circularprogressbar\\2.2.0\\circularprogressbar.2.2.0.nupkg.sha512",
-    "C:\\Users\\cryst\\.nuget\\packages\\krypton.toolkit\\80.23.11.318\\krypton.toolkit.80.23.11.318.nupkg.sha512",
+    "C:\\Users\\cryst\\.nuget\\packages\\krypton.toolkit\\80.23.11.321\\krypton.toolkit.80.23.11.321.nupkg.sha512",
     "C:\\Users\\cryst\\.nuget\\packages\\microsoft.netcore.platforms\\3.1.0\\microsoft.netcore.platforms.3.1.0.nupkg.sha512",
     "C:\\Users\\cryst\\.nuget\\packages\\microsoft.win32.registry\\4.7.0\\microsoft.win32.registry.4.7.0.nupkg.sha512",
     "C:\\Users\\cryst\\.nuget\\packages\\microsoft.win32.systemevents\\6.0.0\\microsoft.win32.systemevents.6.0.0.nupkg.sha512",

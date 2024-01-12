@@ -50,7 +50,7 @@
             },
             "Krypton.Toolkit": {
               "target": "Package",
-              "version": "[80.23.11.318, )"
+              "version": "[80.23.11.321, )"
             },
             "QRCoder": {
               "target": "Package",

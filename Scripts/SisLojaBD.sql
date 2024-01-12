@@ -22,7 +22,7 @@ GO
 --EXEC sp_rename 'Vendas.ValorVenda', 'ValorSemDesc', 'COLUMN';
 
 --#Adicionar Coluna
---ALTER TABLE ItemsVenda ADD FeitoTroca CHAR(1) DEFAULT(0);
+--ALTER TABLE Definicoes ADD CamQrCode VARCHAR(200);
 
 
 
@@ -132,6 +132,20 @@ ProdID INT FOREIGN KEY REFERENCES Produtos(ID),
 Num INT
 )
 END
+IF NOT EXISTS (SELECT 1 FROM SYS.COLUMNS WHERE OBJECT_ID = OBJECT_ID(N'Definicoes') AND NAME = N'ID')
+BEGIN
+CREATE TABLE Definicoes(
+ID INT IDENTITY NOT NULL,
+TextoRodape VARCHAR(60),
+ImgLogo VARCHAR(200),
+CaminhoImpressora VARCHAR(200),
+PortaMaquinaCartao VARCHAR(10),
+CamQrCode VARCHAR(200)
+)
+INSERT INTO Definicoes (TextoRodape, ImgLogo, CaminhoImpressora, PortaMaquinaCartao) VALUES ('','','','');
+END
+
+
 
 SELECT * FROM SYS.tables;
 SELECT * FROM Clientes;
@@ -140,7 +154,7 @@ SELECT * FROM Produtos;
 SELECT * FROM Estoque;
 SELECT * FROM Vendas;
 SELECT * FROM ItemsVenda;
-
+SELECT * FROM Definicoes;
 
 SELECT iv.VendaID AS 'Cód. Venda', p.CodBar AS 'Código Barras', p.Nome AS 'Produto', iv.Num AS 'Número', iv.Qtd AS 'Qtd' 
 FROM ItemsVenda iv, Vendas v, Produtos p WHERE v.ID = iv.VendaID AND p.ID = iv.ProdID AND v.ID = 1250;

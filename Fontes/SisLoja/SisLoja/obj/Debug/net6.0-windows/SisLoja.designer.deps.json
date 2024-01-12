@@ -47,11 +47,11 @@
           }
         }
       },
-      "Krypton.Toolkit/80.23.11.318": {
+      "Krypton.Toolkit/80.23.11.321": {
         "runtime": {
           "lib/net6.0-windows7.0/Krypton.Toolkit.dll": {
-            "assemblyVersion": "80.23.11.318",
-            "fileVersion": "80.23.11.318"
+            "assemblyVersion": "80.23.11.321",
+            "fileVersion": "80.23.11.321"
           }
         }
       },
@@ -284,12 +284,12 @@
       "path": "circularprogressbar/2.2.0",
       "hashPath": "circularprogressbar.2.2.0.nupkg.sha512"
     },
-    "Krypton.Toolkit/80.23.11.318": {
+    "Krypton.Toolkit/80.23.11.321": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-RMQxq+lSk9MQ13iwR1YzWusBAGDDTmxrNRUOy7dk7YJhT7P44U1dWq09RFm/NtKiOmJmPBvsCh7IZ+CR4lMRug==",
-      "path": "krypton.toolkit/80.23.11.318",
-      "hashPath": "krypton.toolkit.80.23.11.318.nupkg.sha512"
+      "sha512": "sha512-89Nrk1z3RbzJjMT2o+HHK4u5zlOA50dF/7g7F06d+5aPMwjWfUVd/Bp34wkFz5hOLOv98yVpdmhbRr+QgwIA4w==",
+      "path": "krypton.toolkit/80.23.11.321",
+      "hashPath": "krypton.toolkit.80.23.11.321.nupkg.sha512"
     },
     "Microsoft.NETCore.Platforms/3.1.0": {
       "type": "package",
