@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(fCadEntrada));
             label1 = new Label();
             label2 = new Label();
@@ -50,8 +51,11 @@
             pictureBox1 = new PictureBox();
             label10 = new Label();
             kbtnPesquisa = new Krypton.Toolkit.KryptonButton();
+            kcbQtd = new Krypton.Toolkit.KryptonComboBox();
+            kryptonCustomPaletteBase1 = new Krypton.Toolkit.KryptonCustomPaletteBase(components);
             ((System.ComponentModel.ISupportInitialize)pbImg).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)kcbQtd).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -59,7 +63,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             label1.ForeColor = Color.FromArgb(51, 51, 51);
-            label1.Location = new Point(71, 396);
+            label1.Location = new Point(71, 384);
             label1.Name = "label1";
             label1.Size = new Size(91, 21);
             label1.TabIndex = 4;
@@ -72,9 +76,9 @@
             label2.ForeColor = Color.FromArgb(51, 51, 51);
             label2.Location = new Point(278, 321);
             label2.Name = "label2";
-            label2.Size = new Size(114, 21);
+            label2.Size = new Size(105, 21);
             label2.TabIndex = 6;
-            label2.Text = "Preço de Custo";
+            label2.Text = "Preço do Lote";
             // 
             // label3
             // 
@@ -361,7 +365,7 @@
             // 
             // krtbQtd
             // 
-            krtbQtd.Location = new Point(71, 420);
+            krtbQtd.Location = new Point(71, 453);
             krtbQtd.Name = "krtbQtd";
             krtbQtd.Size = new Size(406, 78);
             krtbQtd.StateActive.Back.Color1 = Color.FromArgb(242, 241, 242);
@@ -371,6 +375,7 @@
             krtbQtd.StateActive.Border.Rounding = 20F;
             krtbQtd.TabIndex = 9;
             krtbQtd.Text = "";
+            krtbQtd.TextChanged += krtbQtd_TextChanged;
             // 
             // pictureBox1
             // 
@@ -419,12 +424,76 @@
             kbtnPesquisa.Values.Text = "";
             kbtnPesquisa.Click += btnPesquisa_Click;
             // 
+            // kcbQtd
+            // 
+            kcbQtd.Cursor = Cursors.Hand;
+            kcbQtd.DropButtonStyle = Krypton.Toolkit.ButtonStyle.Custom1;
+            kcbQtd.DropDownHeight = 600;
+            kcbQtd.DropDownWidth = 121;
+            kcbQtd.IntegralHeight = false;
+            kcbQtd.Items.AddRange(new object[] { "12 - 34:1,35:2,36:3,37:3,38:2,39:1", "15 - 34:3,35:3,36:3,37:3,38:2,39:1", "24 - 34:2,35:4,36:6,37:6,38:4,39:2", "30 - 34:6,35:6,36:6,37:6,38:4,39:2", "36 - 34:3,35:6,36:9,37:9,38:6,39:3", "45 - 34:9,35:9,36:9,37:9,38:6,39:3" });
+            kcbQtd.Location = new Point(71, 408);
+            kcbQtd.MaxDropDownItems = 30;
+            kcbQtd.Name = "kcbQtd";
+            kcbQtd.Palette = kryptonCustomPaletteBase1;
+            kcbQtd.PaletteMode = Krypton.Toolkit.PaletteMode.Custom;
+            kcbQtd.Size = new Size(406, 39);
+            kcbQtd.StateActive.ComboBox.Back.Color1 = Color.FromArgb(37, 77, 113);
+            kcbQtd.StateActive.ComboBox.Border.Color1 = Color.FromArgb(37, 77, 113);
+            kcbQtd.StateActive.ComboBox.Border.Color2 = Color.FromArgb(37, 77, 113);
+            kcbQtd.StateActive.ComboBox.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            kcbQtd.StateActive.ComboBox.Border.Rounding = 20F;
+            kcbQtd.StateActive.ComboBox.Content.Color1 = Color.White;
+            kcbQtd.StateActive.ComboBox.Content.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            kcbQtd.StateCommon.ComboBox.Content.Color1 = Color.White;
+            kcbQtd.StateCommon.ComboBox.Content.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            kcbQtd.StateCommon.ComboBox.Content.Padding = new Padding(10, -1, -1, -1);
+            kcbQtd.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            kcbQtd.StateCommon.DropBack.Color1 = Color.FromArgb(37, 77, 113);
+            kcbQtd.StateCommon.DropBack.Color2 = Color.FromArgb(37, 77, 113);
+            kcbQtd.StateCommon.Item.Content.ShortText.Color1 = Color.White;
+            kcbQtd.StateCommon.Item.Content.ShortText.Color2 = Color.White;
+            kcbQtd.StateCommon.Item.Content.ShortText.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            kcbQtd.StateCommon.Item.Content.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            kcbQtd.TabIndex = 47;
+            kcbQtd.SelectedIndexChanged += kcbPrinter_SelectedIndexChanged;
+            // 
+            // kryptonCustomPaletteBase1
+            // 
+            kryptonCustomPaletteBase1.BaseFont = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            kryptonCustomPaletteBase1.BaseFontSize = 9F;
+            kryptonCustomPaletteBase1.BasePaletteType = Krypton.Toolkit.BasePaletteType.Custom;
+            kryptonCustomPaletteBase1.ButtonSpecs.DropDown.ColorMap = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.OverrideDefault.Back.ImageStyle = Krypton.Toolkit.PaletteImageStyle.CenterMiddle;
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.OverrideDefault.Border.Color1 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.OverrideDefault.Border.Color2 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.OverrideDefault.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.StateCommon.Back.Color1 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.StateCommon.Back.Color2 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.StateCommon.Border.Color1 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.StateCommon.Border.Color2 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.StateNormal.Back.Color1 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.StateNormal.Back.Color2 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.StateNormal.Border.Color1 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.StateNormal.Border.Color2 = Color.FromArgb(37, 77, 113);
+            kryptonCustomPaletteBase1.ButtonStyles.ButtonCustom1.StateNormal.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            kryptonCustomPaletteBase1.PanelStyles.PanelCommon.StateCommon.Color1 = Color.White;
+            kryptonCustomPaletteBase1.PanelStyles.PanelCommon.StateCommon.Color2 = Color.White;
+            kryptonCustomPaletteBase1.PanelStyles.PanelCommon.StateNormal.Color1 = Color.White;
+            kryptonCustomPaletteBase1.PanelStyles.PanelCommon.StateNormal.Color2 = Color.White;
+            kryptonCustomPaletteBase1.ThemeName = "";
+            kryptonCustomPaletteBase1.UseKryptonFileDialogs = true;
+            // 
             // fCadEntrada
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(1250, 680);
+            Controls.Add(kcbQtd);
             Controls.Add(kbtnPesquisa);
             Controls.Add(pictureBox1);
             Controls.Add(label10);
@@ -450,6 +519,7 @@
             Name = "fCadEntrada";
             ((System.ComponentModel.ISupportInitialize)pbImg).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)kcbQtd).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -476,5 +546,7 @@
         private PictureBox pictureBox1;
         private Label label10;
         private Krypton.Toolkit.KryptonButton kbtnPesquisa;
+        private Krypton.Toolkit.KryptonComboBox kcbQtd;
+        private Krypton.Toolkit.KryptonCustomPaletteBase kryptonCustomPaletteBase1;
     }
 }

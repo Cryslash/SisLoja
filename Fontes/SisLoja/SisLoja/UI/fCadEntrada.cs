@@ -83,6 +83,7 @@ namespace SisLoja.UI
             ktbCor.Text = string.Empty;
             ktbRef.Text = string.Empty;
             ktbPreco.Text = string.Empty;
+            kcbQtd.Text = string.Empty;
             krtbQtd.Text = string.Empty;
             pbImg.Image = Image.FromFile("C:\\Users\\cryst\\Documents\\Projetos\\SistemaLoja\\Assets\\Images\\No-Image-Placeholder.png");
         }
@@ -91,6 +92,17 @@ namespace SisLoja.UI
         {
             if (e.KeyCode == Keys.Enter)
                 kbtnPesquisa.PerformClick();
+        }
+
+        private void kcbPrinter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string qtd = kcbQtd.Text.Substring(5);
+            krtbQtd.Text = qtd;
+        }
+
+        private void krtbQtd_TextChanged(object sender, EventArgs e)
+        {
+            kcbQtd.Text = string.Empty;
         }
     }
 }
