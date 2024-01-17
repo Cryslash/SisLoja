@@ -8,6 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Krypton.Toolkit;
+using pix_payload_generator;
+using pix_payload_generator.net.Models.CobrancaModels;
+using pix_payload_generator.net.Models.PayloadModels;
 
 namespace SisLoja.UI
 {
@@ -34,6 +37,7 @@ namespace SisLoja.UI
                 fvendas.valordesconto = Math.Round(fvendas.valortotal * Convert.ToDecimal(0.10), 2);
                 fvendas.lblDesc.Text = string.Format("Descontos: R$ {0}", fvendas.valordesconto);
                 fvendas.lblValorTotal.Text = string.Format("{0}", fvendas.valortotal - fvendas.valordesconto);
+                fvendas.pbPix.Visible = false;
                 PagDinheiro();
             }
             if (e.KeyCode == Keys.D2)
@@ -41,8 +45,10 @@ namespace SisLoja.UI
                 fVendas.dadosvenda.TipoPagamento = 2;
                 fvendas.valordesconto = Math.Round(fvendas.valortotal * Convert.ToDecimal(0.10), 2);
                 fvendas.lblDesc.Text = string.Format("Descontos: R$ {0}", fvendas.valordesconto);
+                fvendas.lblValorTotal.Text = string.Format("{0}", fvendas.valortotal - fvendas.valordesconto);
                 fvendas.lblValorPago.Visible = false;
                 fvendas.lblTroco.Visible = false;
+                PagPix();
                 this.Close();
             }
             if (e.KeyCode == Keys.D3)
@@ -52,6 +58,7 @@ namespace SisLoja.UI
                 fvendas.lblDesc.Text = string.Format("Descontos: R$ {0}", fvendas.valordesconto);
                 fvendas.lblValorPago.Visible = false;
                 fvendas.lblTroco.Visible = false;
+                fvendas.pbPix.Visible = false;
                 this.Close();
             }
             if (e.KeyCode == Keys.D4)
@@ -62,8 +69,8 @@ namespace SisLoja.UI
                 fvendas.lblValorTotal.Text = string.Format("{0}", fvendas.valortotal - fvendas.valordesconto);
                 fvendas.lblValorPago.Visible = false;
                 fvendas.lblTroco.Visible = false;
-                PagCreditoParcelado();
-                //this.Close();
+                fvendas.pbPix.Visible = false;
+                PagCreditoParcelado();                
             }
             if (e.KeyCode == Keys.D5)
             {
@@ -72,6 +79,7 @@ namespace SisLoja.UI
                 fvendas.lblDesc.Text = string.Format("Descontos: R$ {0}", fvendas.valordesconto);
                 fvendas.lblValorPago.Visible = false;
                 fvendas.lblTroco.Visible = false;
+                fvendas.pbPix.Visible = false;
                 this.Close();
             }
             if (e.KeyCode == Keys.Escape)
@@ -98,10 +106,6 @@ namespace SisLoja.UI
                 fvendas.lblDescricao.Text = string.Format("Forma de Pagamento: {0}", CodigoVenda(fVendas.dadosvenda.TipoPagamento));
                 fvendas.lblValorTotal.Text = string.Format("{0}", fvendas.valortotal - fvendas.valordesconto);
             }
-            //else
-            //{
-            //    fvendas.lblValorPago.Visible = false;
-            //}
             fvendas.dtProdutos.Visible = true;
             fvendas.tbCodBar.Focus();
         }
@@ -112,9 +116,7 @@ namespace SisLoja.UI
 
         private void PagDinheiroTextChanged(object sender, EventArgs e)
         {
-            // 10,501
             bool tirarzero = false;
-            //if (((TextBox)sender).Text[0] == '0' && ((TextBox)sender).Text.Length >= 4)
             if (((TextBox)sender).Text[3] == '0' && ((TextBox)sender).Text.Length >= 7)
             {
                 tirarzero = true;
@@ -228,7 +230,6 @@ namespace SisLoja.UI
             tb.Location = new Point(280, 83);
             tb.Font = new Font("Segoe UI", 16, FontStyle.Regular);
             tb.BackColor = Color.FromArgb(37, 77, 113);
-            //tb.TextAlign = HorizontalAlignment.Center;
             tb.ForeColor = Color.White;
             tb.BorderStyle = BorderStyle.None;
             tb.KeyDown += PagCreditoParceladoKeyDown;
@@ -236,9 +237,29 @@ namespace SisLoja.UI
             this.pSkin.Controls.Add(lbl);
             this.pSkin.Controls.Add(tb);
             tb.Focus();
-
         }
 
-        
+        private void PagPix()
+        {
+            Cobranca cobranca = new Cobranca(_chave: "5a00ab38-6371-4c8d-b274-750718121b25")
+            {
+                SolicitacaoPagador = String.Format("Pagamento da Venda {0}", fVendas.dadosvenda.Id),
+                Valor = new Valor
+                {
+                    Original = Convert.ToString(fvendas.valortotal - fvendas.valordesconto).Replace(",",".")
+                }
+            };
+            var payload = cobranca.ToPayload(fVendas.dadosvenda.Id.ToString(), new Merchant("Crystofher Lins", "Maranguape"));
+            
+            fvendas.stringToQrCode = payload.GenerateStringToQrCode();
+
+
+            QRCoder.QRCodeGenerator gen = new QRCoder.QRCodeGenerator();
+            var dados = gen.CreateQrCode(fvendas.stringToQrCode, QRCoder.QRCodeGenerator.ECCLevel.H);
+            var qrcode = new QRCoder.QRCode(dados);
+            fvendas.pbPix.Image = qrcode.GetGraphic(50);
+            fvendas.pbPix.Visible = true;
+            MessageBox.Show("Escaneie o QrCode para realizar o pagamento.", "Mensagem do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

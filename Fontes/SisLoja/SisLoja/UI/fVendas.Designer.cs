@@ -44,6 +44,7 @@
             lblValorSemDesconto = new Label();
             lblDesc = new Label();
             lblNumItens = new Label();
+            pbPix = new PictureBox();
             pLista = new Panel();
             pbUnlock = new PictureBox();
             lblData = new Label();
@@ -64,6 +65,7 @@
             pbImg = new PictureBox();
             timer = new System.Windows.Forms.Timer(components);
             pInfo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pbPix).BeginInit();
             pLista.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbUnlock).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dtProdutos).BeginInit();
@@ -85,6 +87,7 @@
             pInfo.Controls.Add(lblValorSemDesconto);
             pInfo.Controls.Add(lblDesc);
             pInfo.Controls.Add(lblNumItens);
+            pInfo.Controls.Add(pbPix);
             pInfo.Dock = DockStyle.Right;
             pInfo.Location = new Point(945, 0);
             pInfo.Name = "pInfo";
@@ -287,6 +290,16 @@
             lblNumItens.Size = new Size(171, 25);
             lblNumItens.TabIndex = 0;
             lblNumItens.Text = "Número de Itens: 0";
+            // 
+            // pbPix
+            // 
+            pbPix.Location = new Point(57, 302);
+            pbPix.Name = "pbPix";
+            pbPix.Size = new Size(180, 180);
+            pbPix.SizeMode = PictureBoxSizeMode.Zoom;
+            pbPix.TabIndex = 53;
+            pbPix.TabStop = false;
+            pbPix.Visible = false;
             // 
             // pLista
             // 
@@ -568,6 +581,7 @@
             KeyDown += fVendas_KeyDown;
             pInfo.ResumeLayout(false);
             pInfo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pbPix).EndInit();
             pLista.ResumeLayout(false);
             pLista.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pbUnlock).EndInit();
@@ -612,5 +626,6 @@
         private DataGridViewImageColumn Acao;
         public Label lblDesc;
         public Krypton.Toolkit.KryptonButton kbtnCancelarVenda;
+        public PictureBox pbPix;
     }
 }

@@ -67,6 +67,10 @@
             "ZXing.Net": {
               "target": "Package",
               "version": "[0.16.6, )"
+            },
+            "pix-payload-generator.net": {
+              "target": "Package",
+              "version": "[1.0.21, )"
             }
           },
           "imports": [

@@ -12,6 +12,7 @@ using System.Windows.Forms;
 using Krypton.Toolkit;
 using Microsoft.VisualBasic.Logging;
 
+
 namespace SisLoja.UI
 {
     public partial class fVendas : Form
@@ -29,6 +30,7 @@ namespace SisLoja.UI
         //variáveis
         public static int numitens, ConfirmaPagamento, numparcelas;
         public decimal valortotal, valordesconto;
+        public string stringToQrCode;
 
         public fVendas()
         {
@@ -92,6 +94,7 @@ namespace SisLoja.UI
             kbtnCancelarVenda.Enabled = false;
             cliente.Id = 1;
             lblDescricao.Text = "Cliente não informado.";
+            pbPix.Visible = false;
 
             numitens = 0;
             ConfirmaPagamento = 0;
@@ -310,7 +313,7 @@ namespace SisLoja.UI
             popupCliente.Show();
             popupCliente.ktbNome.Focus();
         }
-       
+
         private void kbnTipoPagamento_Click(object sender, EventArgs e)
         {
             dtProdutos.Visible = false;
@@ -350,7 +353,7 @@ namespace SisLoja.UI
             if (dadosvenda.TipoPagamento == 1 || dadosvenda.TipoPagamento == 2)
             {
                 if (MessageBox.Show("Deseja encerrar a venda?", "Mensagem do Sistema", MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question) == DialogResult.Yes)                   
+                    MessageBoxIcon.Question) == DialogResult.Yes)
                     GravarVenda();
             }
         }
@@ -368,7 +371,7 @@ namespace SisLoja.UI
 
         private void kbtnCancelarVenda_Click(object sender, EventArgs e)
         {
-            if(MessageBox.Show("Deseja Cancelar a Venda?", "Mensagem do Sistema.", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show("Deseja Cancelar a Venda?", "Mensagem do Sistema.", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 NovaVenda();
         }
 
@@ -379,7 +382,7 @@ namespace SisLoja.UI
             using (var doc = new System.Drawing.Printing.PrintDocument())
             {
                 doc.PrinterSettings.PrinterName = cfg.Impressora;
-                int tamX = (int) (160 * 0.0393701 * 100);
+                int tamX = (int)(160 * 0.0393701 * 100);
                 int tamY = (int)(3276 * 0.0393701 * 100);
                 doc.DefaultPageSettings.PaperSize = new PaperSize("Custom Size", tamX, tamY);
 
@@ -391,14 +394,14 @@ namespace SisLoja.UI
         private void PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
         {
             StringBuilder cupomBuilder = new StringBuilder();
-            cupomBuilder.AppendLine("BeautyMoon Calçados");
-            cupomBuilder.AppendLine("Mercado Central de Maranguape - Box:102");
-            cupomBuilder.AppendLine("Instagram:   @BeautyMoonCalçados");
-            cupomBuilder.AppendLine("Data/Hora: " + DateTime.Now.ToShortDateString() + " " + DateTime.Now.ToShortTimeString());
+            cupomBuilder.AppendLine("                   BeautyMoon Calçados");
+            cupomBuilder.AppendLine("Mercado  Central  de  Maranguape  -  Box: 102");
+            cupomBuilder.AppendLine("Instagram:    @BeautyMoonCalçados");
+            cupomBuilder.AppendLine("Data/Hora:  " + DateTime.Now.ToShortDateString() + "  " + DateTime.Now.ToShortTimeString());
             if (cliente.Id == 1)
-                cupomBuilder.AppendLine("Cliente: Não informado!");
+                cupomBuilder.AppendLine("Cliente:  Não  informado!");
             else
-                cupomBuilder.AppendLine("Cliente: " + cliente.Id + " - " + cliente.Nome);
+                cupomBuilder.AppendLine("Cliente:  " + cliente.Id + "  -  " + cliente.Nome);
             cupomBuilder.AppendLine("Venda N.°: " + dadosvenda.Id);
             cupomBuilder.AppendLine(new string('-', 69)); // Linha separadora
             cupomBuilder.AppendLine("Cód.   Barras   -   Produto   -  Qtd.  -   Preço");
@@ -408,7 +411,7 @@ namespace SisLoja.UI
                 string produto = row.Cells[2].Value.ToString();
                 string quantidade = "1";
                 string preco = row.Cells[3].Value.ToString();
-                string linhaProduto = $"{produto} x{quantidade}     R${preco}";
+                string linhaProduto = $"{produto} x{quantidade} - R${preco}";
 
                 // Dividir a linha do produto em várias linhas com 48 caracteres
                 int maxCharactersPerLine = 44;
@@ -425,51 +428,55 @@ namespace SisLoja.UI
             }
 
             cupomBuilder.AppendLine(new string('-', 69)); // Linha separadora
-            cupomBuilder.AppendLine("Total:            R$ " + Convert.ToString(valortotal));
             if (dadosvenda.TipoPagamento == 1)
             {
-                cupomBuilder.AppendLine("Descontos:      R$ " + Convert.ToString(valordesconto));
-                cupomBuilder.AppendLine("Valor Pago:     R$ " + Convert.ToString(dadosvenda.ValorPago));
-                cupomBuilder.AppendLine("Troco:            R$ " + Convert.ToString(dadosvenda.ValorPago + valordesconto - valortotal));
+                cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
+                cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(valordesconto));
+                cupomBuilder.AppendLine("Valor Pago:         R$ " + Convert.ToString(dadosvenda.ValorPago));
+                cupomBuilder.AppendLine("Troco:              R$ " + Convert.ToString(dadosvenda.ValorPago + valordesconto - valortotal));
             }
             if (dadosvenda.TipoPagamento == 2)
             {
-                cupomBuilder.AppendLine("Descontos:      R$ " + Convert.ToString(valordesconto));
                 cupomBuilder.AppendLine("Forma de pagamento:     Pix");
+                cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
+                cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(valordesconto));
             }
             if (dadosvenda.TipoPagamento == 3)
             {
-                cupomBuilder.AppendLine("Descontos:      R$ " + Convert.ToString(valordesconto));
                 cupomBuilder.AppendLine("Forma de pagamento:     Crédito à vista");
+                cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
+                cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(valordesconto));
             }
             if (dadosvenda.TipoPagamento == 4)
             {
                 cupomBuilder.AppendLine("Forma de pagamento:     Crédito parcelado");
-                cupomBuilder.AppendLine("Número de parcelas:     x" + numparcelas);
-                cupomBuilder.AppendLine("Valor da parcela:       R$ " + Convert.ToString(Math.Round(valortotal / fVendas.numparcelas, 2)));
+                cupomBuilder.AppendLine("Total:            R$ " + Convert.ToString(valortotal));
+                cupomBuilder.AppendLine("Número de parcelas: x" + numparcelas);
+                cupomBuilder.AppendLine("Valor da parcela: R$ " + Convert.ToString(Math.Round(valortotal / fVendas.numparcelas, 2)));
             }
             if (dadosvenda.TipoPagamento == 5)
             {
-                cupomBuilder.AppendLine("Descontos:      R$ " + Convert.ToString(valordesconto));
                 cupomBuilder.AppendLine("Forma de pagamento:     Débito");
+                cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
+                cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(valordesconto));
             }
 
             cupomBuilder.AppendLine("");
-                        
+
             string agradecimento = cfg.TextoRodape;
 
-            int espacosAntes = (60 - agradecimento.Length) / 2;
+            int espacosAntes = (62 - agradecimento.Length) / 2;
             cupomBuilder.AppendLine(new string(' ', espacosAntes) + agradecimento);
 
             using (var font = new Font("Segoi UI", 9))
             using (var brush = new SolidBrush(Color.Black))
             {
-                e.Graphics.DrawString(cupomBuilder.ToString(),font,brush,e.MarginBounds);
+                e.Graphics.DrawString(cupomBuilder.ToString(), font, brush, e.MarginBounds);
             }
-            
+
             Image logo;
             logo = Image.FromFile(cfg.Logo);
-            e.Graphics.DrawImage(logo,180,altura);
+            e.Graphics.DrawImage(logo, 180, altura);
         }
     }
 }
