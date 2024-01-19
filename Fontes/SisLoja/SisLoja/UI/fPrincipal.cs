@@ -15,7 +15,7 @@ namespace SisLoja
 {
     public partial class fPrincipal : KryptonForm
     {
-        fHome instanciaHome;
+        fHome instanciaHome = new fHome();
         fRegister instanciaRegistro = new fRegister();
         public fConsultar instanciaconsultar = new fConsultar();
         fVendas instanciavenda = new fVendas();
@@ -47,40 +47,10 @@ namespace SisLoja
             this.Top = Y + MousePosition.Y;
         }
 
-        private void label3_MouseDown(object sender, MouseEventArgs e)
-        {
-         //   pTitle_MouseDown(sender, e);
-        }
-
-        private void label3_MouseMove(object sender, MouseEventArgs e)
-        {
-            pSkin_MouseMove(sender, e);
-        }
-
-        private void lblVersion_MouseDown(object sender, MouseEventArgs e)
-        {
-            pSkin_MouseDown(sender, e);
-        }
-
-        private void lblVersion_MouseMove(object sender, MouseEventArgs e)
-        {
-            pSkin_MouseMove(sender, e);
-        }
         // ---------------------------------------------- //
 
-        private void BtnClose_Click(object sender, EventArgs e)
-        {
-            Application.Exit();
-        }
-
-        private void lblMinimize_Click(object sender, EventArgs e)
-        {
-            this.WindowState = FormWindowState.Minimized;
-        }
-
-        private void btnHome_Click(object sender, EventArgs e)
-        {
-            fHome instanciaHome = new fHome();
+        public void btnHome_Click(object sender, EventArgs e)
+        {            
             instanciaHome.Owner = this;
             instanciaHome.TopLevel = false;
             instanciaHome.AutoScroll = true;
@@ -145,9 +115,6 @@ namespace SisLoja
             pDashArea.instanciaprincipal = this;
             this.pSkin.Controls.Add(pDashArea);
             pDashArea.Show();
-
         }
-
-       
     }
 }

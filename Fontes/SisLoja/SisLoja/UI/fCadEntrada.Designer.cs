@@ -163,6 +163,7 @@
             ktbPesquisa.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
             ktbPesquisa.TabIndex = 1;
             ktbPesquisa.KeyDown += ktbPesquisa_KeyDown;
+            ktbPesquisa.KeyPress += ktbPesquisa_KeyPress;
             // 
             // ktbCodBar
             // 
@@ -310,6 +311,7 @@
             ktbPreco.StateActive.Content.Padding = new Padding(10, 0, 10, 0);
             ktbPreco.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
             ktbPreco.TabIndex = 8;
+            ktbPreco.KeyPress += ktbPreco_KeyPress;
             // 
             // kbtnVoltar
             // 
@@ -376,6 +378,7 @@
             krtbQtd.TabIndex = 9;
             krtbQtd.Text = "";
             krtbQtd.TextChanged += krtbQtd_TextChanged;
+            krtbQtd.KeyPress += krtbQtd_KeyPress;
             // 
             // pictureBox1
             // 
@@ -437,7 +440,7 @@
             kcbQtd.Name = "kcbQtd";
             kcbQtd.Palette = kryptonCustomPaletteBase1;
             kcbQtd.PaletteMode = Krypton.Toolkit.PaletteMode.Custom;
-            kcbQtd.Size = new Size(406, 39);
+            kcbQtd.Size = new Size(312, 39);
             kcbQtd.StateActive.ComboBox.Back.Color1 = Color.FromArgb(37, 77, 113);
             kcbQtd.StateActive.ComboBox.Border.Color1 = Color.FromArgb(37, 77, 113);
             kcbQtd.StateActive.ComboBox.Border.Color2 = Color.FromArgb(37, 77, 113);

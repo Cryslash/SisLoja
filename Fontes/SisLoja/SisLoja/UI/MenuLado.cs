@@ -44,5 +44,10 @@ namespace SisLoja.UI
         {
             instanciaprincipal.btnCfg_Click(sender, e);
         }
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            instanciaprincipal.btnHome_Click(sender, e);
+        }
     }
 }

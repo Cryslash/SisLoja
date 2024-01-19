@@ -18,5 +18,10 @@ namespace SisLoja.UI
         {
             InitializeComponent();
         }
+
+        private void fDashArea_Load(object sender, EventArgs e)
+        {
+            instanciaprincipal.btnHome_Click(sender, e);
+        }
     }
 }

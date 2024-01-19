@@ -665,6 +665,7 @@
             ktbCodeBar.StateDisabled.Content.Color1 = Color.Gray;
             ktbCodeBar.StateDisabled.Content.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             ktbCodeBar.TabIndex = 2;
+            ktbCodeBar.KeyPress += Apenas_Numeros;
             // 
             // ktbRef
             // 
@@ -803,6 +804,7 @@
             ktbMin.StateDisabled.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
             ktbMin.StateDisabled.Border.Rounding = 20F;
             ktbMin.TabIndex = 9;
+            ktbMin.KeyPress += Apenas_Numeros;
             // 
             // ktbPreco
             // 
@@ -826,6 +828,7 @@
             ktbPreco.StateDisabled.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
             ktbPreco.StateDisabled.Border.Rounding = 20F;
             ktbPreco.TabIndex = 10;
+            ktbPreco.KeyPress += ktbPreco_KeyPress;
             // 
             // kbtnImg
             // 

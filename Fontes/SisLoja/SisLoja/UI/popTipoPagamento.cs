@@ -18,6 +18,7 @@ namespace SisLoja.UI
     {
         //public modeloVenda dadosvenda;
         public fVendas fvendas;
+        CfgBLL cfgBLL = new CfgBLL();        
 
         public popTipoPagamento()
         {
@@ -31,19 +32,24 @@ namespace SisLoja.UI
             //3-crédito a vista
             //4-crédito parcelado
             //5-débito
+            modeloCFG cfg = cfgBLL.Ler_CFG_DAL();
+
             if (e.KeyCode == Keys.D1)
             {
                 fVendas.dadosvenda.TipoPagamento = 1;
-                fvendas.valordesconto = Math.Round(fvendas.valortotal * Convert.ToDecimal(0.10), 2);
+                // fvendas.valordesconto = Math.Round(fvendas.valortotal * Convert.ToDecimal(0.10), 2);
+                fvendas.valordesconto = Math.Round(fvendas.valortotal * Convert.ToDecimal(cfg.DescDin / 100), 2);
                 fvendas.lblDesc.Text = string.Format("Descontos: R$ {0}", fvendas.valordesconto);
                 fvendas.lblValorTotal.Text = string.Format("{0}", fvendas.valortotal - fvendas.valordesconto);
+                fvendas.lblValorPago.Text = "Valor Pago:";
+                fvendas.lblTroco.Text = "Troco:";
                 fvendas.pbPix.Visible = false;
                 PagDinheiro();
             }
             if (e.KeyCode == Keys.D2)
             {
                 fVendas.dadosvenda.TipoPagamento = 2;
-                fvendas.valordesconto = Math.Round(fvendas.valortotal * Convert.ToDecimal(0.10), 2);
+                fvendas.valordesconto = Math.Round(fvendas.valortotal * Convert.ToDecimal(cfg.DescPix / 100), 2);
                 fvendas.lblDesc.Text = string.Format("Descontos: R$ {0}", fvendas.valordesconto);
                 fvendas.lblValorTotal.Text = string.Format("{0}", fvendas.valortotal - fvendas.valordesconto);
                 fvendas.lblValorPago.Visible = false;
@@ -54,7 +60,7 @@ namespace SisLoja.UI
             if (e.KeyCode == Keys.D3)
             {
                 fVendas.dadosvenda.TipoPagamento = 3;
-                fvendas.valordesconto = Math.Round(fvendas.valortotal * Convert.ToDecimal(0.05), 2);
+                fvendas.valordesconto = Math.Round(fvendas.valortotal * Convert.ToDecimal(cfg.DescCred / 100), 2);
                 fvendas.lblDesc.Text = string.Format("Descontos: R$ {0}", fvendas.valordesconto);
                 fvendas.lblValorPago.Visible = false;
                 fvendas.lblTroco.Visible = false;
@@ -75,7 +81,7 @@ namespace SisLoja.UI
             if (e.KeyCode == Keys.D5)
             {
                 fVendas.dadosvenda.TipoPagamento = 5;
-                fvendas.valordesconto = Math.Round(fvendas.valortotal * Convert.ToDecimal(0.076), 2);
+                fvendas.valordesconto = Math.Round(fvendas.valortotal * Convert.ToDecimal(cfg.DescDeb / 100), 2);
                 fvendas.lblDesc.Text = string.Format("Descontos: R$ {0}", fvendas.valordesconto);
                 fvendas.lblValorPago.Visible = false;
                 fvendas.lblTroco.Visible = false;
@@ -104,14 +110,30 @@ namespace SisLoja.UI
             if (fVendas.dadosvenda.TipoPagamento > 0)
             {
                 fvendas.lblDescricao.Text = string.Format("Forma de Pagamento: {0}", CodigoVenda(fVendas.dadosvenda.TipoPagamento));
-                fvendas.lblValorTotal.Text = string.Format("{0}", fvendas.valortotal - fvendas.valordesconto);
+                //fvendas.lblValorTotal.Text = string.Format("{0}", fvendas.valortotal - fvendas.valordesconto);
             }
+            if(fVendas.dadosvenda.TipoPagamento != 4)
+                fvendas.lblValorTotal.Text = string.Format("{0}", fvendas.valortotal - fvendas.valordesconto);
+
             fvendas.dtProdutos.Visible = true;
             fvendas.tbCodBar.Focus();
         }
         private void popTipoPagamento_FormClosed(object sender, FormClosedEventArgs e)
         {
             fvendas.FinalizarVenda();
+        }
+
+        private void ApenasNumeros(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == 8)
+            {
+                // backspace
+            }
+            else if ((e.KeyChar < 48) || (e.KeyChar > 57))
+            {
+                // 0 - 9
+                e.Handled = true;
+            }
         }
 
         private void PagDinheiroTextChanged(object sender, EventArgs e)
@@ -188,9 +210,25 @@ namespace SisLoja.UI
             tb.SelectionStart = tb.Text.Length;
             tb.TextChanged += PagDinheiroTextChanged;
             tb.KeyDown += PagDinheiroKeyDown;
+            tb.KeyPress += ApenasNumeros;
 
             this.pSkin.Controls.Add(tb);
             tb.Focus();
+        }
+
+        private double ObterPorcentagemCobrada(int numParcelas)
+        {
+            switch (numParcelas)
+            {
+                case 4: return 3.10;
+                case 5: return 4.70;
+                case 6: return 6.20;
+                case 7: return 7.90;
+                case 8: return 9.55;
+                case 9: return 11.20;
+                case 10: return 12.90;
+                default: return 0.0;
+            }
         }
 
         private void PagCreditoParceladoKeyDown(object sender, KeyEventArgs e)
@@ -198,10 +236,26 @@ namespace SisLoja.UI
             if (e.KeyCode == Keys.Enter)
             {
                 fVendas.numparcelas = Convert.ToInt32(((TextBox)sender).Text);
+                if (fVendas.numparcelas > 3)
+                {
+                    modeloCFG cfg = cfgBLL.Ler_CFG_DAL();
+                    fvendas.lblValorTotal.Text = fvendas.valortotal.ToString();
+                    decimal juros = Convert.ToDecimal(ObterPorcentagemCobrada(fVendas.numparcelas));
+                    //fvendas.valortotal = Math.Round(fvendas.valortotal + fvendas.valortotal * juros/100,2);
+                    decimal valortemp = Math.Round(fvendas.valortotal + fvendas.valortotal * juros / 100, 2);
+                    fvendas.lblValorTotal.Text = Convert.ToString(valortemp);
+                    fvendas.lblDesc.Text = string.Format("Total de juros: R$ {0}", valortemp -
+                        Convert.ToDecimal(fvendas.lblValorSemDesconto.Text.Replace("Valor s/ Desc.: R$ ", "")));
+                    fvendas.lblDesc.Visible = true;
+                    fvendas.lblTroco.Text = string.Format("Valor da Parcela: R$: {0}", Math.Round(valortemp / fVendas.numparcelas, 2));
+                }
+                if (fVendas.numparcelas <= 3)
+                {
+                    fvendas.lblTroco.Text = string.Format("Valor da Parcela: R$: {0}", Math.Round(fvendas.valortotal / fVendas.numparcelas, 2));
+                }
+                fvendas.lblTroco.Visible = true;
                 fvendas.lblValorPago.Text = string.Format("Número de Parcelas: {0}", fVendas.numparcelas);
                 fvendas.lblValorPago.Visible = true;
-                fvendas.lblTroco.Text = string.Format("Valor da Parcela: R$: {0}", Math.Round(fvendas.valortotal / fVendas.numparcelas,2));
-                fvendas.lblTroco.Visible = true;
                 this.Close();
             }
             if (e.KeyCode == Keys.Escape)
@@ -233,6 +287,7 @@ namespace SisLoja.UI
             tb.ForeColor = Color.White;
             tb.BorderStyle = BorderStyle.None;
             tb.KeyDown += PagCreditoParceladoKeyDown;
+            tb.KeyPress += ApenasNumeros;
 
             this.pSkin.Controls.Add(lbl);
             this.pSkin.Controls.Add(tb);

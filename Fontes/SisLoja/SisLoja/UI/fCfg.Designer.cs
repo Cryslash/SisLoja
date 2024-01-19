@@ -47,9 +47,20 @@
             kbtnLogo = new Krypton.Toolkit.KryptonButton();
             label6 = new Label();
             kbtnTerminal = new Krypton.Toolkit.KryptonButton();
+            pictureBox3 = new PictureBox();
+            label7 = new Label();
+            ktbDin = new Krypton.Toolkit.KryptonTextBox();
+            label8 = new Label();
+            ktbPix = new Krypton.Toolkit.KryptonTextBox();
+            label9 = new Label();
+            ktbCred = new Krypton.Toolkit.KryptonTextBox();
+            label11 = new Label();
+            ktbDeb = new Krypton.Toolkit.KryptonTextBox();
+            label12 = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)kcbPrinter).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             SuspendLayout();
             // 
             // pictureBox1
@@ -110,9 +121,9 @@
             label3.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             label3.Location = new Point(120, 485);
             label3.Name = "label3";
-            label3.Size = new Size(139, 42);
+            label3.Size = new Size(151, 42);
             label3.TabIndex = 45;
-            label3.Text = "Endereço da Porta \r\nCOM/Moderninha";
+            label3.Text = "Porta COM Máquina\r\nde Pagamento";
             // 
             // kcbPrinter
             // 
@@ -195,7 +206,7 @@
             // kbtnSalvar
             // 
             kbtnSalvar.Cursor = Cursors.Hand;
-            kbtnSalvar.Location = new Point(735, 617);
+            kbtnSalvar.Location = new Point(715, 1000);
             kbtnSalvar.Name = "kbtnSalvar";
             kbtnSalvar.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
             kbtnSalvar.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
@@ -339,12 +350,152 @@
             kbtnTerminal.Values.Text = "Abrir";
             kbtnTerminal.Click += kbtnTerminal_Click;
             // 
+            // pictureBox3
+            // 
+            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
+            pictureBox3.Location = new Point(120, 647);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(32, 32);
+            pictureBox3.SizeMode = PictureBoxSizeMode.CenterImage;
+            pictureBox3.TabIndex = 57;
+            pictureBox3.TabStop = false;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 12.75F, FontStyle.Bold, GraphicsUnit.Point);
+            label7.ForeColor = Color.FromArgb(37, 77, 113);
+            label7.Location = new Point(169, 656);
+            label7.Name = "label7";
+            label7.Size = new Size(153, 23);
+            label7.TabIndex = 56;
+            label7.Text = "Descontos e Taxas";
+            // 
+            // ktbDin
+            // 
+            ktbDin.Location = new Point(282, 726);
+            ktbDin.Name = "ktbDin";
+            ktbDin.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
+            ktbDin.Size = new Size(183, 36);
+            ktbDin.StateActive.Back.Color1 = Color.FromArgb(242, 241, 242);
+            ktbDin.StateActive.Border.Color1 = Color.FromArgb(224, 224, 224);
+            ktbDin.StateActive.Border.Color2 = Color.FromArgb(224, 224, 224);
+            ktbDin.StateActive.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbDin.StateActive.Border.Rounding = 20F;
+            ktbDin.StateActive.Content.Color1 = Color.FromArgb(51, 51, 51);
+            ktbDin.StateActive.Content.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            ktbDin.StateActive.Content.Padding = new Padding(10, 0, 10, 0);
+            ktbDin.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbDin.TabIndex = 59;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label8.Location = new Point(125, 741);
+            label8.Name = "label8";
+            label8.Size = new Size(139, 21);
+            label8.TabIndex = 58;
+            label8.Text = "Desconto Dinheiro";
+            // 
+            // ktbPix
+            // 
+            ktbPix.Location = new Point(282, 788);
+            ktbPix.Name = "ktbPix";
+            ktbPix.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
+            ktbPix.Size = new Size(183, 36);
+            ktbPix.StateActive.Back.Color1 = Color.FromArgb(242, 241, 242);
+            ktbPix.StateActive.Border.Color1 = Color.FromArgb(224, 224, 224);
+            ktbPix.StateActive.Border.Color2 = Color.FromArgb(224, 224, 224);
+            ktbPix.StateActive.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbPix.StateActive.Border.Rounding = 20F;
+            ktbPix.StateActive.Content.Color1 = Color.FromArgb(51, 51, 51);
+            ktbPix.StateActive.Content.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            ktbPix.StateActive.Content.Padding = new Padding(10, 0, 10, 0);
+            ktbPix.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbPix.TabIndex = 61;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label9.Location = new Point(125, 803);
+            label9.Name = "label9";
+            label9.Size = new Size(99, 21);
+            label9.TabIndex = 60;
+            label9.Text = "Desconto Pix";
+            // 
+            // ktbCred
+            // 
+            ktbCred.Location = new Point(282, 850);
+            ktbCred.Name = "ktbCred";
+            ktbCred.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
+            ktbCred.Size = new Size(183, 36);
+            ktbCred.StateActive.Back.Color1 = Color.FromArgb(242, 241, 242);
+            ktbCred.StateActive.Border.Color1 = Color.FromArgb(224, 224, 224);
+            ktbCred.StateActive.Border.Color2 = Color.FromArgb(224, 224, 224);
+            ktbCred.StateActive.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbCred.StateActive.Border.Rounding = 20F;
+            ktbCred.StateActive.Content.Color1 = Color.FromArgb(51, 51, 51);
+            ktbCred.StateActive.Content.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            ktbCred.StateActive.Content.Padding = new Padding(10, 0, 10, 0);
+            ktbCred.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbCred.TabIndex = 63;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label11.Location = new Point(125, 865);
+            label11.Name = "label11";
+            label11.Size = new Size(130, 21);
+            label11.TabIndex = 62;
+            label11.Text = "Desconto Crédito";
+            // 
+            // ktbDeb
+            // 
+            ktbDeb.Location = new Point(282, 912);
+            ktbDeb.Name = "ktbDeb";
+            ktbDeb.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
+            ktbDeb.Size = new Size(183, 36);
+            ktbDeb.StateActive.Back.Color1 = Color.FromArgb(242, 241, 242);
+            ktbDeb.StateActive.Border.Color1 = Color.FromArgb(224, 224, 224);
+            ktbDeb.StateActive.Border.Color2 = Color.FromArgb(224, 224, 224);
+            ktbDeb.StateActive.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbDeb.StateActive.Border.Rounding = 20F;
+            ktbDeb.StateActive.Content.Color1 = Color.FromArgb(51, 51, 51);
+            ktbDeb.StateActive.Content.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            ktbDeb.StateActive.Content.Padding = new Padding(10, 0, 10, 0);
+            ktbDeb.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            ktbDeb.TabIndex = 65;
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label12.Location = new Point(125, 927);
+            label12.Name = "label12";
+            label12.Size = new Size(125, 21);
+            label12.TabIndex = 64;
+            label12.Text = "Desconto Débito";
+            // 
             // fCfg
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoScroll = true;
             BackColor = Color.White;
             ClientSize = new Size(1250, 680);
+            Controls.Add(ktbDeb);
+            Controls.Add(label12);
+            Controls.Add(ktbCred);
+            Controls.Add(label11);
+            Controls.Add(ktbPix);
+            Controls.Add(label9);
+            Controls.Add(ktbDin);
+            Controls.Add(label8);
+            Controls.Add(pictureBox3);
+            Controls.Add(label7);
             Controls.Add(kbtnTerminal);
             Controls.Add(label6);
             Controls.Add(kbtnLogo);
@@ -368,6 +519,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)kcbPrinter).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -391,5 +543,15 @@
         private Krypton.Toolkit.KryptonButton kbtnLogo;
         private Label label6;
         private Krypton.Toolkit.KryptonButton kbtnTerminal;
+        private PictureBox pictureBox3;
+        private Label label7;
+        public Krypton.Toolkit.KryptonTextBox ktbDin;
+        private Label label8;
+        public Krypton.Toolkit.KryptonTextBox ktbPix;
+        private Label label9;
+        public Krypton.Toolkit.KryptonTextBox ktbCred;
+        private Label label11;
+        public Krypton.Toolkit.KryptonTextBox ktbDeb;
+        private Label label12;
     }
 }

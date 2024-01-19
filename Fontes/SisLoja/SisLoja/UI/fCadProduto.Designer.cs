@@ -250,7 +250,7 @@
             ktbMin.StateActive.Content.Padding = new Padding(10, 0, 10, 0);
             ktbMin.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
             ktbMin.TabIndex = 5;
-            ktbMin.KeyPress += tbMin_KeyPress;
+            ktbMin.KeyPress += ApenasNumeros;
             // 
             // ktbPreco
             // 
@@ -304,6 +304,7 @@
             ktbCodBar.StateActive.Content.Padding = new Padding(10, 0, 10, 0);
             ktbCodBar.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
             ktbCodBar.TabIndex = 9;
+            ktbCodBar.KeyPress += ApenasNumeros;
             // 
             // kbtnVoltar
             // 

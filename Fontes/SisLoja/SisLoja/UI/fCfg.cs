@@ -45,6 +45,11 @@ namespace SisLoja.UI
             ktbLogo.Text = cfg.Logo;
             kcbPrinter.Text = cfg.Impressora;
             ktbPort.Text = cfg.PortaMaquina;
+            ktbDin.Text = cfg.DescDin.ToString();
+            ktbPix.Text = cfg.DescPix.ToString();
+            ktbCred.Text = cfg.DescCred.ToString();
+            ktbDeb.Text = cfg.DescDeb.ToString();
+            //ktbParc.Text = cfg.TaxaParc.ToString();
         }
 
         private void kbtnSalvar_Click(object sender, EventArgs e)
@@ -53,6 +58,12 @@ namespace SisLoja.UI
             cfg.Logo = ktbLogo.Text;
             cfg.Impressora = kcbPrinter.Text;
             cfg.PortaMaquina = ktbPort.Text;
+            
+            cfg.DescDin = ktbDin.Text != string.Empty ? Convert.ToDecimal(ktbDin.Text) : 0;            
+            cfg.DescPix = ktbPix.Text != string.Empty ? Convert.ToDecimal(ktbPix.Text) : 0;            
+            cfg.DescCred = ktbCred.Text != string.Empty ? Convert.ToDecimal(ktbCred.Text) : 0;
+            cfg.DescDeb = ktbDeb.Text != string.Empty ? Convert.ToDecimal(ktbDeb.Text) : 0;
+            //cfg.TaxaParc = ktbParc.Text != string.Empty ? Convert.ToDecimal(ktbParc.Text) : 0;
             cfgBLL.Salvar_CFG_DAL(cfg);
         }
 

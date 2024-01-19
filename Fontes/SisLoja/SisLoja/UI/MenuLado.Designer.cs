@@ -154,6 +154,7 @@
             btnHome.TabIndex = 4;
             btnHome.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnHome.UseVisualStyleBackColor = false;
+            btnHome.Click += btnHome_Click;
             // 
             // MenuLado
             // 

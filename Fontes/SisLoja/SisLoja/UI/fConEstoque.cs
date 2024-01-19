@@ -148,6 +148,20 @@ namespace SisLoja.UI
             }
         }
 
+        private void Apenas_Numeros(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == 8)
+            {
+                // backspace
+            }
+            else if ((e.KeyChar < 48) || (e.KeyChar > 57))
+            {
+                // 0 - 9
+                e.Handled = true;
+            }
+        }
+
+        //------ Botões
         private void btnConfirmar_Click(object sender, EventArgs e)
         {
             modeloProduto produto = new modeloProduto();
@@ -236,6 +250,19 @@ namespace SisLoja.UI
         {
             kbtnCancelar.PerformClick();
             this.instanciaprincipal.btnConsultar_Click(sender, e);
+        }
+
+        private void ktbPreco_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == 8 || e.KeyChar == 44)
+            {
+                // backspace and comma
+            }
+            else if ((e.KeyChar < 48) || (e.KeyChar > 57))
+            {
+                // 0 - 9
+                e.Handled = true;
+            }
         }
     }
 }

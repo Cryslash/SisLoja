@@ -13,7 +13,7 @@ namespace SisLoja.UI
     public partial class fCadProduto : Form
     {
         public fPrincipal instanciaPrincipal = null;
-        string imgpath;
+        string imgpath = "C:\\Users\\cryst\\Documents\\Projetos\\SistemaLoja\\Assets\\Images\\No-Image-Placeholder.png";
 
         public fCadProduto()
         {
@@ -105,9 +105,9 @@ namespace SisLoja.UI
 
         private void tbPreco_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if (e.KeyChar == 46 | e.KeyChar == 44)
+            if (e.KeyChar == 44)
             {
-                // . e ,
+                // ,
             }
             else if (e.KeyChar == 8)
             {
@@ -120,10 +120,15 @@ namespace SisLoja.UI
             }
         }
 
-        private void tbMin_KeyPress(object sender, KeyPressEventArgs e)
+        private void ApenasNumeros(object sender, KeyPressEventArgs e)
         {
-            if ((e.KeyChar < 48) || (e.KeyChar > 57))
+            if (e.KeyChar == 8 || e.KeyChar == 44 || e.KeyChar == 58)
             {
+                // backspace
+            }
+            else if ((e.KeyChar < 48) || (e.KeyChar > 57))
+            {
+                // 0 - 9
                 e.Handled = true;
             }
         }

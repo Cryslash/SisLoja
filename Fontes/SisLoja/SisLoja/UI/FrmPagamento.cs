@@ -93,7 +93,10 @@ namespace SisLoja
         }
         private string GetPortFromFile()
         {
-            return System.IO.File.ReadAllText("PORTA_COM_BT.txt");
+            //return System.IO.File.ReadAllText("PORTA_COM_BT.txt");
+            CfgBLL cfgBLL = new CfgBLL();
+            modeloCFG cfg = cfgBLL.Ler_CFG_DAL();
+            return cfg.PortaMaquina;
         }
         private void FrmPagamento_Activated(object sender, EventArgs e)
         {

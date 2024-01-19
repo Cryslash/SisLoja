@@ -32,6 +32,19 @@ namespace SisLoja.UI
         public decimal valortotal, valordesconto;
         public string stringToQrCode;
 
+        private void ApenasNumeros(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == 8)
+            {
+                // backspace
+            }
+            else if ((e.KeyChar < 48) || (e.KeyChar > 57))
+            {
+                // 0 - 9
+                e.Handled = true;
+            }
+        }
+
         public fVendas()
         {
             InitializeComponent();
@@ -161,61 +174,56 @@ namespace SisLoja.UI
                 tbCodBar.Text = "cód. barras";
         }
 
+        private void Verificar_Quantidade_Estoque()
+        {
+            int qtd = 0;
+            if (dtProdutos.Rows.Count > 0)
+            {
+                foreach (DataGridViewRow row in dtProdutos.Rows)
+                {
+                    if (row.Cells[2].Value != null)
+                    {
+                        string[] texto = row.Cells[2].FormattedValue.ToString().Split('-');
+                        if (tbCodBar.Text == texto[0] && tbNum.Text == texto[2].Replace("Num", ""))
+                            qtd++; //Verificando se o produto já existe no GridView, e caso exista, pegando a quantidade e salvando na variavel qtd.
+                    }
+                }
+            }
+
+            //Executando o Método para verificar se o produto está disponível no estoque.
+            if (BLL.Numero_DisponivelDAL(tbCodBar.Text, int.Parse(tbNum.Text), 1 + qtd))
+            {
+                AdicionarProduto(modeloproduto);
+                AtualizarDtProdutos();
+                Limpar_Campos();
+                kbtnTipoPagamento.Enabled = true;
+                kbtnCancelarVenda.Enabled = true;
+                tbCodBar.Focus();
+            }
+            else
+            {
+                MessageBox.Show("Não existe quantidade suficiente em estoque.", "Mensagem do sistema.",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                tbNum.Text = string.Empty;
+                tbNum.Focus();
+            }
+        }
+
         private void tbNum_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
                 if (tbNum.Text.Length > 0)
                 {
-                    if (e.KeyCode == Keys.Enter)
+                    try
                     {
-                        try
-                        {
-                            // Verificando se o produto já existe no GridView, e caso exista, pegando
-                            // a quantidade e salvando na variavel qtd.
-                            int qtd = 0;
-                            if (dtProdutos.Rows.Count > 0)
-                            {
-                                foreach (DataGridViewRow row in dtProdutos.Rows)
-                                {
-                                    if (row.Cells[2].Value != null)
-                                    {
-                                        string[] texto = row.Cells[2].FormattedValue.ToString().Split('-');
-                                        if (tbCodBar.Text == texto[0] && tbNum.Text == texto[2].Replace("Num", ""))
-                                            qtd++;
-                                    }
-                                }
-                            }
-
-                            //Executando o Método para verificar se o produto está disponível no estoque.
-                            if (BLL.Numero_DisponivelDAL(tbCodBar.Text, int.Parse(tbNum.Text), 1 + qtd))
-                            {
-                                AdicionarProduto(modeloproduto);
-                                AtualizarDtProdutos();
-                                Limpar_Campos();
-                                kbtnTipoPagamento.Enabled = true;
-                                kbtnCancelarVenda.Enabled = true;
-                                tbCodBar.Focus();
-                            }
-                            else
-                            {
-                                MessageBox.Show("Não existe quantidade suficiente em estoque.", "Mensagem do sistema.",
-                                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                                tbNum.Text = string.Empty;
-                                tbNum.Focus();
-                            }
-                        }
-                        catch (Exception erro)
-                        {
-                            Console.WriteLine("Erro ao processar a linha: " + erro.Message);
-                        }
+                        Verificar_Quantidade_Estoque();
                     }
-                    else
+                    catch (Exception erro)
                     {
-                        fVendas_KeyDown(sender, e);
+                        Console.WriteLine("Erro ao processar a linha: " + erro.Message);
                     }
                 }
-
             }
             else
             {
@@ -252,19 +260,17 @@ namespace SisLoja.UI
         private void DataGridView_RemoverLinha(object sender, DataGridViewCellEventArgs e)
         {
             // Verificar se o botão foi clicado e se não é o cabeçalho da coluna            
-            if (e.RowIndex >= 0 && e.RowIndex < dtProdutos.Rows.Count && e.ColumnIndex == dtProdutos.Columns["acao"].Index && dtProdutos.Columns[e.ColumnIndex] is DataGridViewImageColumn)
+            if (e.RowIndex >= 0 && e.RowIndex < dtProdutos.Rows.Count && e.ColumnIndex == dtProdutos.Columns["acao"].Index
+                && dtProdutos.Columns[e.ColumnIndex] is DataGridViewImageColumn && locked == false)
             {
-                if (locked == false)
+                if (MessageBox.Show("Deseja remover o produto da lista?", "Mensagem do sistema.", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    if (MessageBox.Show("Deseja remover o produto da lista?", "Mensagem do sistema.", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                    {
-                        RemoverProduto(e.RowIndex);
-                        AtualizarDtProdutos();
-                        locked = true;
-                        dtProdutos.Enabled = false;
-                        Limpar_Campos();
-                        tbCodBar.Focus();
-                    }
+                    RemoverProduto(e.RowIndex);
+                    AtualizarDtProdutos();
+                    locked = true;
+                    dtProdutos.Enabled = false;
+                    Limpar_Campos();
+                    tbCodBar.Focus();
                 }
             }
         }
@@ -318,6 +324,7 @@ namespace SisLoja.UI
         {
             dtProdutos.Visible = false;
             popTipoPagamento popPgto = new popTipoPagamento();
+            popPgto.Name = "popPgto";
             popPgto.Location = new Point(280, 150);
             popPgto.Owner = this;
             popPgto.TopLevel = false;
@@ -413,7 +420,7 @@ namespace SisLoja.UI
                 string preco = row.Cells[3].Value.ToString();
                 string linhaProduto = $"{produto} x{quantidade} - R${preco}";
 
-                // Dividir a linha do produto em várias linhas com 48 caracteres
+                // Dividir a linha do produto em várias linhas com 44 caracteres
                 int maxCharactersPerLine = 44;
                 int startIndex = 0;
 

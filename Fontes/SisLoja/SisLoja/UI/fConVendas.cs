@@ -24,26 +24,14 @@ namespace SisLoja.UI
         {
             InitializeComponent();
         }
-
-        private void kbtnVoltar_Click(object sender, EventArgs e)
-        {
-            if (kbtnCancelar.Enabled == true)
-                kbtnCancelar.PerformClick();
-            instanciaprincipal.btnConsultar_Click(sender, e);
-        }
-
+                
         public void CarregarVendas()
         {
             dtVendas.DataSource = VendaBLL.CarregarVendasDAL();
             dtVendas.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             fConVendas_Click(this, new EventArgs());
         }
-
-        private void fConVendas_Load(object sender, EventArgs e)
-        {
-            CarregarVendas();
-        }
-
+        
         private void dtVendas_Click(object sender, EventArgs e)
         {
             if (dtVendas.SelectedRows.Count > 0)
@@ -116,17 +104,6 @@ namespace SisLoja.UI
             }
         }
 
-        private void fConVendas_Shown(object sender, EventArgs e)
-        {
-            dtVendas.ClearSelection();
-        }
-
-        private void ktbPesquisar_TextChanged(object sender, EventArgs e)
-        {
-            dtVendas.DataSource = VendaBLL.Pesquisar_VendaDAL(ktbPesquisar.Text);
-            dtVendas.ClearSelection();
-        }
-
         private void kbtnEstornar_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Deseja Estornar a Venda?", "Mensagem do Sistema.", MessageBoxButtons.YesNo,
@@ -162,23 +139,13 @@ namespace SisLoja.UI
             }
         }
 
-        private void kbtnTrocar_Click(object sender, EventArgs e)
-        {
-            Desabilitar_Botoes();
-            Habilitar_Acao();
-            ktbCodeBar.Enabled = true;
-            ktbNum.Enabled = true;
-            ktbCodeBar.Focus();
-        }
-
         private void Fazer_Troca()
         {
             if (VendaBLL.Numero_DisponivelDAL(ktbCodeBar.Text, int.Parse(ktbNum.Text), 1))
             {
                 if (MessageBox.Show("Deseja Realizar a Troca?", "Mensagem do Sistema.", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    //produto a ser entregue
-                    produto.CodBar = ktbCodeBar.Text;
+                    produto.CodBar = ktbCodeBar.Text;  //produto a ser entregue
                     produto.Num = int.Parse(ktbNum.Text);
                     int id = ProdutoBLL.RetornarIDDAL(produto.CodBar);
                     if (id > 0)
@@ -186,11 +153,26 @@ namespace SisLoja.UI
 
                     int codtroca = int.Parse(dtProdutos.SelectedRows[0].Cells[0].Value.ToString());
                     int codvenda = int.Parse(dtVendas.SelectedRows[0].Cells[0].Value.ToString());
-                    //(produto a ser entregue, produto recolhido, codigo da venda)
-                    ProdutoBLL.Fazer_TrocaDAL(produto, codtroca, codvenda);
+                    ProdutoBLL.Fazer_TrocaDAL(produto, codtroca, codvenda);  //(produto a ser entregue, produto recolhido, codigo da venda)
                     CarregarVendas();
                 }
             }
+        }
+        
+        private void fConVendas_Load(object sender, EventArgs e)
+        {
+            CarregarVendas();
+        }
+
+        private void fConVendas_Shown(object sender, EventArgs e)
+        {
+            dtVendas.ClearSelection();
+        }
+
+        private void ktbPesquisar_TextChanged(object sender, EventArgs e)
+        {
+            dtVendas.DataSource = VendaBLL.Pesquisar_VendaDAL(ktbPesquisar.Text);
+            dtVendas.ClearSelection();
         }
 
         private void ktbCodeBar_KeyDown(object sender, KeyEventArgs e)
@@ -207,6 +189,22 @@ namespace SisLoja.UI
             {
                 Fazer_Troca();
             }
+        }
+        
+        private void kbtnVoltar_Click(object sender, EventArgs e)
+        {
+            if (kbtnCancelar.Enabled == true)
+                kbtnCancelar.PerformClick();
+            instanciaprincipal.btnConsultar_Click(sender, e);
+        }
+
+        private void kbtnTrocar_Click(object sender, EventArgs e)
+        {
+            Desabilitar_Botoes();
+            Habilitar_Acao();
+            ktbCodeBar.Enabled = true;
+            ktbNum.Enabled = true;
+            ktbCodeBar.Focus();
         }
 
         private void kbtnCancelar_Click(object sender, EventArgs e)

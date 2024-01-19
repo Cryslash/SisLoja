@@ -104,5 +104,44 @@ namespace SisLoja.UI
         {
             kcbQtd.Text = string.Empty;
         }
+
+        private void krtbQtd_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == 8 || e.KeyChar == 44 || e.KeyChar == 58)
+            {
+                // backspace, virgula e doispontos
+            }
+            else if ((e.KeyChar < 48) || (e.KeyChar > 57))
+            {
+                // 0 - 9
+                e.Handled = true;
+            }
+        }
+
+        private void ktbPreco_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == 8 || e.KeyChar == 44)
+            {
+                // backspace, virgula
+            }
+            else if ((e.KeyChar < 48) || (e.KeyChar > 57))
+            {
+                // 0 - 9
+                e.Handled = true;
+            }
+        }
+
+        private void ktbPesquisa_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == 8)
+            {
+                // backspace
+            }
+            else if ((e.KeyChar < 48) || (e.KeyChar > 57))
+            {
+                // 0 - 9
+                e.Handled = true;
+            }
+        }
     }
 }

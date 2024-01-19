@@ -263,9 +263,9 @@
             lblValorSemDesconto.ForeColor = Color.FromArgb(64, 70, 77);
             lblValorSemDesconto.Location = new Point(40, 229);
             lblValorSemDesconto.Name = "lblValorSemDesconto";
-            lblValorSemDesconto.Size = new Size(213, 25);
+            lblValorSemDesconto.Size = new Size(194, 25);
             lblValorSemDesconto.TabIndex = 2;
-            lblValorSemDesconto.Text = "Valor sem Desc.: R$ 0,00";
+            lblValorSemDesconto.Text = "Valor s/ Desc.: R$ 0,00";
             // 
             // lblDesc
             // 
@@ -511,6 +511,7 @@
             tbCodBar.Text = "cod. barras";
             tbCodBar.Enter += tbCodBar_Enter;
             tbCodBar.KeyDown += tbCodBar_KeyDown;
+            tbCodBar.KeyPress += ApenasNumeros;
             tbCodBar.Leave += tbCodBar_Leave;
             // 
             // tbNum
@@ -527,6 +528,7 @@
             tbNum.Text = "núm";
             tbNum.Enter += tbNum_Enter;
             tbNum.KeyDown += tbNum_KeyDown;
+            tbNum.KeyPress += ApenasNumeros;
             tbNum.Leave += tbNum_Leave;
             // 
             // lblProduto
@@ -597,7 +599,6 @@
         #endregion
 
         private Panel pInfo;
-        private Label lblValorSemDesconto;
         private Label lblNumItens;
         private Panel pLista;
         public DataGridView dtProdutos;
@@ -627,5 +628,6 @@
         public Label lblDesc;
         public Krypton.Toolkit.KryptonButton kbtnCancelarVenda;
         public PictureBox pbPix;
+        public Label lblValorSemDesconto;
     }
 }

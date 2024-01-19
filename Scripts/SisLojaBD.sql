@@ -19,10 +19,10 @@ GO
 --DROP DATABASE SisLoja;
 
 --#Renomear Coluna
---EXEC sp_rename 'Vendas.ValorVenda', 'ValorSemDesc', 'COLUMN';
+--EXEC sp_rename 'Definicoes.TaxaParcelado', 'DescCredito', 'COLUMN';
 
 --#Adicionar Coluna
---ALTER TABLE Definicoes ADD CamQrCode VARCHAR(200);
+--ALTER TABLE Definicoes ADD DescDinheiro DECIMAL(10,2) DEFAULT(0);
 
 
 
@@ -140,11 +140,15 @@ TextoRodape VARCHAR(60),
 ImgLogo VARCHAR(200),
 CaminhoImpressora VARCHAR(200),
 PortaMaquinaCartao VARCHAR(10),
-CamQrCode VARCHAR(200)
+CamQrCode VARCHAR(200),
+DescDinheiro DECIMAL(10,2) DEFAULT(0),
+DescPix DECIMAL(10,2) DEFAULT(0),
+DescCredito DECIMAL(10,2) DEFAULT(0),
+DescDebito DECIMAL(10,2) DEFAULT(0),
+TaxaParcela DECIMAL(10,2) DEFAULT(0)
 )
 INSERT INTO Definicoes (TextoRodape, ImgLogo, CaminhoImpressora, PortaMaquinaCartao) VALUES ('','','','');
 END
-
 
 
 SELECT * FROM SYS.tables;
