@@ -343,7 +343,14 @@ namespace SisLoja.UI
                 {
                     FrmPagamento fpag = new FrmPagamento();
                     fpag.tipopagamento = dadosvenda.TipoPagamento;
-                    fpag.valortotal = valortotal - valordesconto;
+                    if (numparcelas <= 3)
+                    {
+                        fpag.valortotal = valortotal - valordesconto;
+                    }
+                    else 
+                    {
+                        fpag.valortotal = Convert.ToDecimal(lblValorTotal.Text);
+                    }
                     FrmPagamento.confirmapagamento = 0;
                     fpag.StartPosition = FormStartPosition.CenterParent;
                     fpag.ShowDialog(this);
@@ -401,7 +408,9 @@ namespace SisLoja.UI
         private void PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
         {
             StringBuilder cupomBuilder = new StringBuilder();
-            cupomBuilder.AppendLine("                   BeautyMoon Calçados");
+
+            // cupomBuilder.AppendLine("                   BeautyMoon Calçados");
+            cupomBuilder.AppendLine("");
             cupomBuilder.AppendLine("Mercado  Central  de  Maranguape  -  Box: 102");
             cupomBuilder.AppendLine("Instagram:    @BeautyMoonCalçados");
             cupomBuilder.AppendLine("Data/Hora:  " + DateTime.Now.ToShortDateString() + "  " + DateTime.Now.ToShortTimeString());
@@ -476,8 +485,10 @@ namespace SisLoja.UI
             cupomBuilder.AppendLine(new string(' ', espacosAntes) + agradecimento);
 
             using (var font = new Font("Segoi UI", 9))
+            using (var bold = new Font("Segoi UI", 9, FontStyle.Bold))
             using (var brush = new SolidBrush(Color.Black))
             {
+                e.Graphics.DrawString("                   BeautyMoon Calçados", bold, brush, e.MarginBounds);
                 e.Graphics.DrawString(cupomBuilder.ToString(), font, brush, e.MarginBounds);
             }
 
