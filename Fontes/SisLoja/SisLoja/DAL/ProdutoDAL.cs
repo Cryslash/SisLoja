@@ -290,7 +290,6 @@ namespace SisLoja
                 string server = StringServer();
                 conexao = new SqlConnection(server);
 
-
                 string num = "Num" + produto.Num;
                 string qr = "BEGIN TRANSACTION; INSERT INTO ItemsVenda(VendaID, ProdID, Num) Values(@codvenda, @prod, @num) ";
                 qr += "UPDATE ItemsVenda set FeitoTroca = 1 WHERE ID = @codtroca; ";

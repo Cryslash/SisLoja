@@ -24,14 +24,14 @@ namespace SisLoja.UI
         {
             InitializeComponent();
         }
-                
+
         public void CarregarVendas()
         {
             dtVendas.DataSource = VendaBLL.CarregarVendasDAL();
             dtVendas.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             fConVendas_Click(this, new EventArgs());
         }
-        
+
         private void dtVendas_Click(object sender, EventArgs e)
         {
             if (dtVendas.SelectedRows.Count > 0)
@@ -50,10 +50,25 @@ namespace SisLoja.UI
             kbtnTrocar.Enabled = true;
         }
 
+        private int Codigo_Tipo_Pagamento(string cod)
+        {
+            if (cod == "Dinheiro")
+                return 1;
+            if (cod == "Pix")
+                return 2;
+            if (cod == "Crédito")
+                return 3;
+            if (cod == "Parcelado")
+                return 4;
+            if (cod == "Débito")
+                return 5;
+            return 0;
+        }
+
         private void Estornar_Cartao()
         {
             DateTime datavenda = DateTime.Parse(dtVendas.SelectedRows[0].Cells[1].Value.ToString());
-            int tipopgto = int.Parse(dtVendas.SelectedRows[0].Cells[3].Value.ToString());
+            int tipopgto = Codigo_Tipo_Pagamento(dtVendas.SelectedRows[0].Cells[3].Value.ToString());
             if (datavenda.Date == DateTime.Today && tipopgto != 1 && tipopgto != 2)
             {
                 estornarcartao = true;
@@ -154,11 +169,28 @@ namespace SisLoja.UI
                     int codtroca = int.Parse(dtProdutos.SelectedRows[0].Cells[0].Value.ToString());
                     int codvenda = int.Parse(dtVendas.SelectedRows[0].Cells[0].Value.ToString());
                     ProdutoBLL.Fazer_TrocaDAL(produto, codtroca, codvenda);  //(produto a ser entregue, produto recolhido, codigo da venda)
+
+                    ktbCodeBar.Text = string.Empty;
+                    ktbCodeBar.Enabled = false;
+                    ktbNum.Text = string.Empty;
+                    ktbNum.Enabled = false;
+                    kbtnConfirmar.Enabled = false;
+                    kbtnCancelar.Enabled = false;
+                    dtProdutos.DataSource = "";
+                    dtProdutos.Enabled = true;
+                    dtVendas.Enabled = true;
                     CarregarVendas();
                 }
             }
+            else 
+            {
+                MessageBox.Show("O número informado não se encontra disponível em estoque.", "Mensagem do Sistema.",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ktbNum.Text = string.Empty;
+                ktbNum.Focus();
+            }
         }
-        
+
         private void fConVendas_Load(object sender, EventArgs e)
         {
             CarregarVendas();
@@ -190,7 +222,7 @@ namespace SisLoja.UI
                 Fazer_Troca();
             }
         }
-        
+
         private void kbtnVoltar_Click(object sender, EventArgs e)
         {
             if (kbtnCancelar.Enabled == true)
@@ -209,7 +241,12 @@ namespace SisLoja.UI
 
         private void kbtnCancelar_Click(object sender, EventArgs e)
         {
-            Desabilitar_Acao();            
+            Desabilitar_Acao();
+        }
+
+        private void kbtnConfirmar_Click(object sender, EventArgs e)
+        {
+            Fazer_Troca();
         }
     }
 }

@@ -334,7 +334,7 @@
             kbtnVoltar.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
             kbtnVoltar.StateTracking.Back.Color1 = Color.FromArgb(80, 60, 90);
             kbtnVoltar.StateTracking.Back.Color2 = Color.FromArgb(80, 60, 90);
-            kbtnVoltar.TabIndex = 11;
+            kbtnVoltar.TabIndex = 12;
             kbtnVoltar.Values.Image = (Image)resources.GetObject("kbtnVoltar.Values.Image");
             kbtnVoltar.Values.Text = "Voltar";
             kbtnVoltar.Click += btnVoltar_Click;
@@ -360,7 +360,7 @@
             kbtnSalvar.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
             kbtnSalvar.StateTracking.Back.Color1 = Color.FromArgb(80, 60, 90);
             kbtnSalvar.StateTracking.Back.Color2 = Color.FromArgb(80, 60, 90);
-            kbtnSalvar.TabIndex = 10;
+            kbtnSalvar.TabIndex = 11;
             kbtnSalvar.Values.Image = (Image)resources.GetObject("kbtnSalvar.Values.Image");
             kbtnSalvar.Values.Text = "Salvar";
             kbtnSalvar.Click += btnSalvar_Click;
@@ -375,7 +375,7 @@
             krtbQtd.StateActive.Border.Color2 = Color.FromArgb(224, 224, 224);
             krtbQtd.StateActive.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
             krtbQtd.StateActive.Border.Rounding = 20F;
-            krtbQtd.TabIndex = 9;
+            krtbQtd.TabIndex = 10;
             krtbQtd.Text = "";
             krtbQtd.TextChanged += krtbQtd_TextChanged;
             krtbQtd.KeyPress += krtbQtd_KeyPress;
@@ -458,7 +458,7 @@
             kcbQtd.StateCommon.Item.Content.ShortText.Color2 = Color.White;
             kcbQtd.StateCommon.Item.Content.ShortText.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             kcbQtd.StateCommon.Item.Content.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            kcbQtd.TabIndex = 47;
+            kcbQtd.TabIndex = 9;
             kcbQtd.SelectedIndexChanged += kcbPrinter_SelectedIndexChanged;
             // 
             // kryptonCustomPaletteBase1

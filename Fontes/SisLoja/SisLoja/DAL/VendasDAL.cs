@@ -188,9 +188,10 @@ namespace SisLoja
                 string server = StringServer();
                 conexao = new SqlConnection(server);
 
-                SqlCommand qrComando = new SqlCommand("SELECT v.ID as Cód,v.Data,c.Nome as Cliente,v.TipoPagamento as Pagamento,v.ValorSemDesc as " +
-                    "'ValorSemDesc.',v.Descontos,v.ValorPago FROM Vendas v, Clientes c Where v.ClienteID = c.ID AND VendaCancelada = 0 AND " +
-                    "v.ID > 1234 ORDER BY v.ID DESC", conexao);
+                //SqlCommand qrComando = new SqlCommand("SELECT v.ID as Cód,v.Data,c.Nome as Cliente,v.TipoPagamento as Pagamento,v.ValorSemDesc as " +
+                SqlCommand qrComando = new SqlCommand("SELECT v.ID as Cód,v.Data,c.Nome as Cliente,tp.tipo as Pagamento,v.ValorSemDesc as " +
+                    "'ValorSemDesc.',v.Descontos,v.ValorPago FROM Vendas v, Clientes c, TipoPagamento tp WHERE v.ClienteID = c.ID AND VendaCancelada = 0 AND " +
+                    "v.ID > 1234 AND tp.ID = v.TipoPagamento ORDER BY v.ID DESC", conexao);
                 DataTable dt = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;

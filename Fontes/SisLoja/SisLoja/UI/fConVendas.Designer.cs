@@ -300,6 +300,7 @@
             kbtnConfirmar.Values.ImageStates.ImageCheckedTracking = null;
             kbtnConfirmar.Values.ImageStates.ImageDisabled = (Image)resources.GetObject("kbtnConfirmar.Values.ImageStates.ImageDisabled");
             kbtnConfirmar.Values.Text = "Confirmar";
+            kbtnConfirmar.Click += kbtnConfirmar_Click;
             // 
             // kbtnEstornar
             // 

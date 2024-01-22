@@ -149,7 +149,19 @@ TaxaParcela DECIMAL(10,2) DEFAULT(0)
 )
 INSERT INTO Definicoes (TextoRodape, ImgLogo, CaminhoImpressora, PortaMaquinaCartao) VALUES ('','','','');
 END
-
+GO
+IF NOT EXISTS (SELECT 1 FROM SYS.COLUMNS WHERE OBJECT_ID = OBJECT_ID(N'TipoPagamento') AND NAME = N'ID')
+BEGIN
+CREATE TABLE TipoPagamento(
+ID INT IDENTITY NOT NULL,
+Tipo VARCHAR(50)
+)
+INSERT INTO TipoPagamento (Tipo) VALUES ('Dinheiro');
+INSERT INTO TipoPagamento (Tipo) VALUES ('Pix');
+INSERT INTO TipoPagamento (Tipo) VALUES ('Crédito');
+INSERT INTO TipoPagamento (Tipo) VALUES ('Parcelado');
+INSERT INTO TipoPagamento (Tipo) VALUES ('Débito');
+END
 
 SELECT * FROM SYS.tables;
 SELECT * FROM Clientes;
@@ -159,6 +171,7 @@ SELECT * FROM Estoque;
 SELECT * FROM Vendas;
 SELECT * FROM ItemsVenda;
 SELECT * FROM Definicoes;
+SELECT * FROM TipoPagamento;
 
 SELECT iv.VendaID AS 'Cód. Venda', p.CodBar AS 'Código Barras', p.Nome AS 'Produto', iv.Num AS 'Número', iv.Qtd AS 'Qtd' 
 FROM ItemsVenda iv, Vendas v, Produtos p WHERE v.ID = iv.VendaID AND p.ID = iv.ProdID AND v.ID = 1250;
