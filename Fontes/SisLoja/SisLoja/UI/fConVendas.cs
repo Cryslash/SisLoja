@@ -17,7 +17,6 @@ namespace SisLoja.UI
         modeloProduto produto = new modeloProduto();
         VendasBLL VendaBLL = new VendasBLL();
         produtoBLL ProdutoBLL = new produtoBLL();
-
         bool estornarcartao = false;
 
         public fConVendas()
@@ -31,15 +30,44 @@ namespace SisLoja.UI
             dtVendas.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             fConVendas_Click(this, new EventArgs());
         }
-
+        
         private void dtVendas_Click(object sender, EventArgs e)
         {
             if (dtVendas.SelectedRows.Count > 0)
             {
-                Estornar_Cartao();
+                Habilitar_Estornar_Cartao();
                 kbtnEstornar.Enabled = true;
-                dtProdutos.DataSource = "";
-                dtProdutos.DataSource = ProdutoBLL.Carregar_ProdutosDAL(dtVendas.SelectedRows[0].Cells[0].Value.ToString());
+                
+                //Criando Colunas dtProdutos
+                dtProdutos.Columns.Clear();                
+                DataGridViewTextBoxColumn colunaTexto0 = new DataGridViewTextBoxColumn();
+                colunaTexto0.HeaderText = "id";
+                DataGridViewImageColumn colunaImagem = new DataGridViewImageColumn();
+                colunaImagem.HeaderText = "imagem";
+                colunaImagem.ImageLayout = DataGridViewImageCellLayout.Zoom;
+                colunaImagem.Width = 150;
+                DataGridViewTextBoxColumn colunaTexto2 = new DataGridViewTextBoxColumn();
+                colunaTexto2.HeaderText = "cód bar.";
+                DataGridViewTextBoxColumn colunaTexto3 = new DataGridViewTextBoxColumn();
+                colunaTexto3.HeaderText = "nome";
+                DataGridViewTextBoxColumn colunaTexto4 = new DataGridViewTextBoxColumn();
+                colunaTexto4.HeaderText = "núm";
+
+                dtProdutos.Columns.Insert(0, colunaTexto0);
+                dtProdutos.Columns.Insert(1, colunaImagem);
+                dtProdutos.Columns.Insert(2, colunaTexto2);
+                dtProdutos.Columns.Insert(3, colunaTexto3);
+                dtProdutos.Columns.Insert(4, colunaTexto4);
+
+                //Montando dtProdutos com os dados
+                DataTable dt = ProdutoBLL.Carregar_ProdutosDAL(dtVendas.SelectedRows[0].Cells[0].Value.ToString());
+                Image img;
+                foreach(DataRow row in dt.Rows)
+                {
+                    img = Image.FromFile(row[1].ToString());
+                    dtProdutos.Rows.Add(row[0], img, row[2], row[3], row[4]);
+                }
+                                
                 dtProdutos.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
                 dtProdutos.ClearSelection();
                 kbtnTrocar.Enabled = false;
@@ -65,7 +93,7 @@ namespace SisLoja.UI
             return 0;
         }
 
-        private void Estornar_Cartao()
+        private void Habilitar_Estornar_Cartao()
         {
             DateTime datavenda = DateTime.Parse(dtVendas.SelectedRows[0].Cells[1].Value.ToString());
             int tipopgto = Codigo_Tipo_Pagamento(dtVendas.SelectedRows[0].Cells[3].Value.ToString());
@@ -109,7 +137,7 @@ namespace SisLoja.UI
             if (dtVendas.Enabled == true && dtProdutos.Enabled == true)
             {
                 dtVendas.ClearSelection();
-                dtProdutos.DataSource = "";
+                dtProdutos.Columns.Clear();
                 ktbCodeBar.Text = "";
                 ktbCodeBar.Enabled = false;
                 ktbNum.Text = "";
@@ -176,13 +204,15 @@ namespace SisLoja.UI
                     ktbNum.Enabled = false;
                     kbtnConfirmar.Enabled = false;
                     kbtnCancelar.Enabled = false;
-                    dtProdutos.DataSource = "";
+                    dtProdutos.Columns.Clear();
                     dtProdutos.Enabled = true;
                     dtVendas.Enabled = true;
-                    CarregarVendas();
+                    //CarregarVendas();
+                    EventArgs e = new EventArgs();
+                    dtVendas_Click(dtVendas,e);
                 }
             }
-            else 
+            else
             {
                 MessageBox.Show("O número informado não se encontra disponível em estoque.", "Mensagem do Sistema.",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -219,6 +249,7 @@ namespace SisLoja.UI
         {
             if (e.KeyCode == Keys.Enter)
             {
+                if(ktbCodeBar.Text != string.Empty & ktbNum.Text != string.Empty)
                 Fazer_Troca();
             }
         }
@@ -246,7 +277,8 @@ namespace SisLoja.UI
 
         private void kbtnConfirmar_Click(object sender, EventArgs e)
         {
-            Fazer_Troca();
+            if (ktbCodeBar.Text != string.Empty & ktbNum.Text != string.Empty)
+                Fazer_Troca();
         }
     }
 }
