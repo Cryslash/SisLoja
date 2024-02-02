@@ -50,6 +50,7 @@
             ktbCodeBar = new Krypton.Toolkit.KryptonTextBox();
             ktbNum = new Krypton.Toolkit.KryptonTextBox();
             label2 = new Label();
+            kbtnCupom = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dtVendas).BeginInit();
@@ -192,7 +193,7 @@
             // 
             kbtnTrocar.Cursor = Cursors.Hand;
             kbtnTrocar.Enabled = false;
-            kbtnTrocar.Location = new Point(394, 602);
+            kbtnTrocar.Location = new Point(587, 602);
             kbtnTrocar.Name = "kbtnTrocar";
             kbtnTrocar.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
             kbtnTrocar.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
@@ -230,7 +231,7 @@
             // 
             kbtnCancelar.Cursor = Cursors.Hand;
             kbtnCancelar.Enabled = false;
-            kbtnCancelar.Location = new Point(590, 602);
+            kbtnCancelar.Location = new Point(782, 602);
             kbtnCancelar.Name = "kbtnCancelar";
             kbtnCancelar.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
             kbtnCancelar.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
@@ -268,7 +269,7 @@
             // 
             kbtnConfirmar.Cursor = Cursors.Hand;
             kbtnConfirmar.Enabled = false;
-            kbtnConfirmar.Location = new Point(735, 602);
+            kbtnConfirmar.Location = new Point(927, 602);
             kbtnConfirmar.Name = "kbtnConfirmar";
             kbtnConfirmar.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
             kbtnConfirmar.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
@@ -306,7 +307,7 @@
             // 
             kbtnEstornar.Cursor = Cursors.Hand;
             kbtnEstornar.Enabled = false;
-            kbtnEstornar.Location = new Point(249, 602);
+            kbtnEstornar.Location = new Point(397, 602);
             kbtnEstornar.Name = "kbtnEstornar";
             kbtnEstornar.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
             kbtnEstornar.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
@@ -384,7 +385,7 @@
             dtProdutos.RowTemplate.ReadOnly = true;
             dtProdutos.RowTemplate.Resizable = DataGridViewTriState.False;
             dtProdutos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dtProdutos.Size = new Size(469, 165);
+            dtProdutos.Size = new Size(675, 165);
             dtProdutos.StandardTab = true;
             dtProdutos.TabIndex = 71;
             dtProdutos.Click += dtProdutos_Click;
@@ -393,7 +394,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(590, 397);
+            label1.Location = new Point(782, 403);
             label1.Name = "label1";
             label1.Size = new Size(82, 21);
             label1.TabIndex = 72;
@@ -402,7 +403,7 @@
             // ktbCodeBar
             // 
             ktbCodeBar.Enabled = false;
-            ktbCodeBar.Location = new Point(590, 421);
+            ktbCodeBar.Location = new Point(782, 427);
             ktbCodeBar.Name = "ktbCodeBar";
             ktbCodeBar.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
             ktbCodeBar.Size = new Size(222, 36);
@@ -428,7 +429,7 @@
             // ktbNum
             // 
             ktbNum.Enabled = false;
-            ktbNum.Location = new Point(590, 494);
+            ktbNum.Location = new Point(782, 500);
             ktbNum.Name = "ktbNum";
             ktbNum.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
             ktbNum.Size = new Size(138, 36);
@@ -455,11 +456,49 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(590, 470);
+            label2.Location = new Point(782, 476);
             label2.Name = "label2";
             label2.Size = new Size(68, 21);
             label2.TabIndex = 74;
             label2.Text = "Número";
+            // 
+            // kbtnCupom
+            // 
+            kbtnCupom.Cursor = Cursors.Hand;
+            kbtnCupom.Enabled = false;
+            kbtnCupom.Location = new Point(246, 602);
+            kbtnCupom.Name = "kbtnCupom";
+            kbtnCupom.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
+            kbtnCupom.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
+            kbtnCupom.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
+            kbtnCupom.Size = new Size(136, 40);
+            kbtnCupom.StateCommon.Back.Color1 = Color.FromArgb(37, 77, 113);
+            kbtnCupom.StateCommon.Back.Color2 = Color.FromArgb(37, 77, 113);
+            kbtnCupom.StateCommon.Border.Color1 = Color.FromArgb(37, 77, 113);
+            kbtnCupom.StateCommon.Border.Color2 = Color.FromArgb(37, 77, 113);
+            kbtnCupom.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            kbtnCupom.StateCommon.Border.GraphicsHint = Krypton.Toolkit.PaletteGraphicsHint.AntiAlias;
+            kbtnCupom.StateCommon.Border.Rounding = 15F;
+            kbtnCupom.StateCommon.Content.Image.ImageV = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            kbtnCupom.StateCommon.Content.ShortText.Color1 = Color.White;
+            kbtnCupom.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
+            kbtnCupom.StateDisabled.Back.Color1 = Color.FromArgb(147, 147, 147);
+            kbtnCupom.StateDisabled.Back.Color2 = Color.FromArgb(147, 147, 147);
+            kbtnCupom.StateDisabled.Border.Color1 = Color.FromArgb(147, 147, 147);
+            kbtnCupom.StateDisabled.Border.Color2 = Color.FromArgb(147, 147, 147);
+            kbtnCupom.StateDisabled.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom | Krypton.Toolkit.PaletteDrawBorders.Left | Krypton.Toolkit.PaletteDrawBorders.Right;
+            kbtnCupom.StateDisabled.Content.ShortText.Color1 = Color.FromArgb(51, 51, 51);
+            kbtnCupom.StateDisabled.Content.ShortText.Color2 = Color.FromArgb(51, 51, 51);
+            kbtnCupom.StateTracking.Back.Color1 = Color.FromArgb(80, 60, 90);
+            kbtnCupom.StateTracking.Back.Color2 = Color.FromArgb(80, 60, 90);
+            kbtnCupom.TabIndex = 76;
+            kbtnCupom.Values.Image = (Image)resources.GetObject("kbtnCupom.Values.Image");
+            kbtnCupom.Values.ImageStates.ImageCheckedNormal = null;
+            kbtnCupom.Values.ImageStates.ImageCheckedPressed = null;
+            kbtnCupom.Values.ImageStates.ImageCheckedTracking = null;
+            kbtnCupom.Values.ImageStates.ImageDisabled = (Image)resources.GetObject("kbtnCupom.Values.ImageStates.ImageDisabled");
+            kbtnCupom.Values.Text = "Imprimir";
+            kbtnCupom.Click += kbtnCupom_Click;
             // 
             // fConVendas
             // 
@@ -467,6 +506,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(1250, 680);
+            Controls.Add(kbtnCupom);
             Controls.Add(ktbNum);
             Controls.Add(label2);
             Controls.Add(ktbCodeBar);
@@ -513,5 +553,6 @@
         private Krypton.Toolkit.KryptonTextBox ktbCodeBar;
         private Krypton.Toolkit.KryptonTextBox ktbNum;
         private Label label2;
+        private Krypton.Toolkit.KryptonButton kbtnCupom;
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -30,28 +31,30 @@ namespace SisLoja.UI
             dtVendas.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             fConVendas_Click(this, new EventArgs());
         }
-        
+
         private void dtVendas_Click(object sender, EventArgs e)
         {
             if (dtVendas.SelectedRows.Count > 0)
             {
                 Habilitar_Estornar_Cartao();
                 kbtnEstornar.Enabled = true;
-                
+                kbtnCupom.Enabled = true;
+
                 //Criando Colunas dtProdutos
-                dtProdutos.Columns.Clear();                
+                dtProdutos.Columns.Clear();
                 DataGridViewTextBoxColumn colunaTexto0 = new DataGridViewTextBoxColumn();
-                colunaTexto0.HeaderText = "id";
+                colunaTexto0.HeaderText = "Id";
                 DataGridViewImageColumn colunaImagem = new DataGridViewImageColumn();
-                colunaImagem.HeaderText = "imagem";
+                colunaImagem.HeaderText = "Imagem";
                 colunaImagem.ImageLayout = DataGridViewImageCellLayout.Zoom;
                 colunaImagem.Width = 150;
+
                 DataGridViewTextBoxColumn colunaTexto2 = new DataGridViewTextBoxColumn();
-                colunaTexto2.HeaderText = "cód bar.";
+                colunaTexto2.HeaderText = "Produto";
                 DataGridViewTextBoxColumn colunaTexto3 = new DataGridViewTextBoxColumn();
-                colunaTexto3.HeaderText = "nome";
+                colunaTexto3.HeaderText = "Num";
                 DataGridViewTextBoxColumn colunaTexto4 = new DataGridViewTextBoxColumn();
-                colunaTexto4.HeaderText = "núm";
+                colunaTexto4.HeaderText = "Preço";
 
                 dtProdutos.Columns.Insert(0, colunaTexto0);
                 dtProdutos.Columns.Insert(1, colunaImagem);
@@ -62,12 +65,12 @@ namespace SisLoja.UI
                 //Montando dtProdutos com os dados
                 DataTable dt = ProdutoBLL.Carregar_ProdutosDAL(dtVendas.SelectedRows[0].Cells[0].Value.ToString());
                 Image img;
-                foreach(DataRow row in dt.Rows)
+                foreach (DataRow row in dt.Rows)
                 {
                     img = Image.FromFile(row[1].ToString());
                     dtProdutos.Rows.Add(row[0], img, row[2], row[3], row[4]);
                 }
-                                
+
                 dtProdutos.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
                 dtProdutos.ClearSelection();
                 kbtnTrocar.Enabled = false;
@@ -109,6 +112,7 @@ namespace SisLoja.UI
 
         private void Desabilitar_Botoes()
         {
+            kbtnCupom.Enabled = false;
             kbtnEstornar.Enabled = false;
             kbtnTrocar.Enabled = false;
         }
@@ -209,7 +213,7 @@ namespace SisLoja.UI
                     dtVendas.Enabled = true;
                     //CarregarVendas();
                     EventArgs e = new EventArgs();
-                    dtVendas_Click(dtVendas,e);
+                    dtVendas_Click(dtVendas, e);
                 }
             }
             else
@@ -249,8 +253,8 @@ namespace SisLoja.UI
         {
             if (e.KeyCode == Keys.Enter)
             {
-                if(ktbCodeBar.Text != string.Empty & ktbNum.Text != string.Empty)
-                Fazer_Troca();
+                if (ktbCodeBar.Text != string.Empty & ktbNum.Text != string.Empty)
+                    Fazer_Troca();
             }
         }
 
@@ -279,6 +283,132 @@ namespace SisLoja.UI
         {
             if (ktbCodeBar.Text != string.Empty & ktbNum.Text != string.Empty)
                 Fazer_Troca();
+        }
+
+        CfgBLL cfgBLL = new CfgBLL();
+        modeloCFG cfg = new modeloCFG();
+
+        private void ImprimirCupom()
+        {
+            cfg = cfgBLL.Ler_CFG_DAL();
+            using (var doc = new System.Drawing.Printing.PrintDocument())
+            {
+                doc.PrinterSettings.PrinterName = cfg.Impressora;
+                int tamX = (int)(160 * 0.0393701 * 100);
+                int tamY = (int)(3276 * 0.0393701 * 100);
+                doc.DefaultPageSettings.PaperSize = new PaperSize("Custom Size", tamX, tamY);
+
+                doc.PrintPage += PrintPage;
+                doc.Print();
+            }
+        }
+        int altura = 325;
+        private void PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
+        {
+            StringBuilder cupomBuilder = new StringBuilder();
+
+            cupomBuilder.AppendLine("");
+            cupomBuilder.AppendLine("Mercado  Central  de  Maranguape  -  Box: 102");
+            cupomBuilder.AppendLine("Instagram:    @BeautyMoonCalçados");
+            cupomBuilder.AppendLine("Data/Hora:  " + dtVendas.SelectedRows[0].Cells[1].Value.ToString());
+            cupomBuilder.AppendLine("Cliente:  " + dtVendas.SelectedRows[0].Cells[2].Value.ToString());
+
+            cupomBuilder.AppendLine("Venda N.°: " + dtVendas.SelectedRows[0].Cells[0].Value.ToString());
+            cupomBuilder.AppendLine(new string('-', 69)); // Linha separadora
+            cupomBuilder.AppendLine("Cód.   Barras   -   Produto   -  Qtd.  -   Preço");
+
+            foreach (DataGridViewRow row in dtProdutos.Rows)
+            {
+                string produto = string.Format("{0} - Num{1}", row.Cells[2].Value.ToString(), row.Cells[3].Value.ToString());
+                string quantidade = "1";
+                string preco = row.Cells[4].Value.ToString();
+                string linhaProduto = $"{produto} x{quantidade} - R${preco}";
+
+                // Dividir a linha do produto em várias linhas com 44 caracteres
+                int maxCharactersPerLine = 44;
+                int startIndex = 0;
+
+                while (startIndex < linhaProduto.Length)
+                {
+                    int charactersInLine = Math.Min(maxCharactersPerLine, linhaProduto.Length - startIndex);
+                    string linhaParcial = linhaProduto.Substring(startIndex, charactersInLine);
+                    cupomBuilder.AppendLine(linhaParcial);
+                    startIndex += charactersInLine;
+                }
+                altura += 25;
+            }
+
+            cupomBuilder.AppendLine(new string('-', 69)); // Linha separadora
+
+            decimal valortotal = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[4].Value.ToString());
+            decimal descontos = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[5].Value.ToString());
+            decimal valorpago = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[6].Value.ToString());
+            int numparcelas = Convert.ToInt32(dtVendas.SelectedRows[0].Cells[7].Value.ToString());
+
+            if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() == "Dinheiro")
+            {
+                cupomBuilder.AppendLine("Total sem Desc.:  R$ " + valortotal);
+                cupomBuilder.AppendLine("Descontos:            R$ " + descontos);
+                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - descontos));
+                cupomBuilder.AppendLine("Valor Pago:         R$ " + valorpago);
+                cupomBuilder.AppendLine("Troco:              R$ " + Convert.ToString(valorpago + descontos - valortotal));
+            }
+            if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() == "Pix")
+            {
+                cupomBuilder.AppendLine("Forma de pagamento:     Pix");
+                cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
+                cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(descontos));
+                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - descontos));
+            }
+            if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() == "Crédito")
+            {
+                cupomBuilder.AppendLine("Forma de pagamento:     Crédito à vista");
+                cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
+                cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(descontos));
+                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - descontos));
+            }
+            if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() == "Parcelado")
+            {
+                cupomBuilder.AppendLine("Forma de pagamento:     Crédito parcelado");
+                cupomBuilder.AppendLine("Total:            R$ " + Convert.ToString(valortotal));
+                cupomBuilder.AppendLine("Número de parcelas: x" + numparcelas);
+                cupomBuilder.AppendLine("Valor da parcela: R$ " + Convert.ToString(Math.Round(valortotal / numparcelas, 2)));
+            }
+            if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() == "Débito")
+            {
+                cupomBuilder.AppendLine("Forma de pagamento:     Débito");
+                cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
+                cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(descontos));
+                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - descontos));
+            }
+
+            cupomBuilder.AppendLine("");
+
+            string agradecimento = cfg.TextoRodape;
+
+            int espacosAntes = (62 - agradecimento.Length) / 2;
+            cupomBuilder.AppendLine(new string(' ', espacosAntes) + agradecimento);
+
+            using (var font = new Font("Segoi UI", 9))
+            using (var bold = new Font("Segoi UI", 9, FontStyle.Bold))
+            using (var brush = new SolidBrush(Color.Black))
+            {
+                e.Graphics.DrawString("                   BeautyMoon Calçados", bold, brush, e.MarginBounds);
+                e.Graphics.DrawString(cupomBuilder.ToString(), font, brush, e.MarginBounds);
+            }
+
+            Image logo;
+            logo = Image.FromFile(cfg.Logo);
+            e.Graphics.DrawImage(logo, 180, altura);
+        }
+
+        private void kbtnCupom_Click(object sender, EventArgs e)
+        {
+            if(MessageBox.Show("Deseja Reimprimir o Cupom da Venda?","Mensagem do Sistema.",MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                ImprimirCupom();
+            }
         }
     }
 }

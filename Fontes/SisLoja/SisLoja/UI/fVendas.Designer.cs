@@ -49,10 +49,6 @@
             pbUnlock = new PictureBox();
             lblData = new Label();
             dtProdutos = new DataGridView();
-            Img = new DataGridViewImageColumn();
-            Nome = new DataGridViewTextBoxColumn();
-            Valor = new DataGridViewTextBoxColumn();
-            Acao = new DataGridViewImageColumn();
             lblCodVenda = new Label();
             lblHoras = new Label();
             kryptonCustomPaletteBase1 = new Krypton.Toolkit.KryptonCustomPaletteBase(components);
@@ -64,6 +60,10 @@
             lblPreco = new Label();
             pbImg = new PictureBox();
             timer = new System.Windows.Forms.Timer(components);
+            Img = new DataGridViewImageColumn();
+            Nome = new DataGridViewTextBoxColumn();
+            Valor = new DataGridViewTextBoxColumn();
+            Acao = new DataGridViewImageColumn();
             pInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbPix).BeginInit();
             pLista.SuspendLayout();
@@ -389,38 +389,6 @@
             dtProdutos.TabIndex = 30;
             dtProdutos.CellContentClick += dtProdutos_CellContentClick;
             // 
-            // Img
-            // 
-            Img.DataPropertyName = "Img";
-            Img.HeaderText = "Imagem";
-            Img.ImageLayout = DataGridViewImageCellLayout.Zoom;
-            Img.Name = "Img";
-            Img.ReadOnly = true;
-            // 
-            // Nome
-            // 
-            Nome.DataPropertyName = "Nome";
-            Nome.HeaderText = "Nome";
-            Nome.Name = "Nome";
-            Nome.ReadOnly = true;
-            Nome.Width = 550;
-            // 
-            // Valor
-            // 
-            Valor.DataPropertyName = "PrecoVenda";
-            Valor.HeaderText = "Valor";
-            Valor.Name = "Valor";
-            Valor.ReadOnly = true;
-            Valor.Width = 75;
-            // 
-            // Acao
-            // 
-            Acao.HeaderText = "Ação";
-            Acao.Image = (Image)resources.GetObject("Acao.Image");
-            Acao.Name = "Acao";
-            Acao.ReadOnly = true;
-            Acao.Width = 50;
-            // 
             // lblCodVenda
             // 
             lblCodVenda.AutoSize = true;
@@ -568,6 +536,40 @@
             timer.Interval = 1000;
             timer.Tick += timer_Tick;
             // 
+            // Img
+            // 
+            Img.DataPropertyName = "Img";
+            Img.HeaderText = "Imagem";
+            Img.ImageLayout = DataGridViewImageCellLayout.Zoom;
+            Img.Name = "Img";
+            Img.ReadOnly = true;
+            // 
+            // Nome
+            // 
+            Nome.DataPropertyName = "Nome";
+            Nome.HeaderText = "Nome";
+            Nome.Name = "Nome";
+            Nome.ReadOnly = true;
+            Nome.SortMode = DataGridViewColumnSortMode.NotSortable;
+            Nome.Width = 550;
+            // 
+            // Valor
+            // 
+            Valor.DataPropertyName = "PrecoVenda";
+            Valor.HeaderText = "Valor";
+            Valor.Name = "Valor";
+            Valor.ReadOnly = true;
+            Valor.SortMode = DataGridViewColumnSortMode.NotSortable;
+            Valor.Width = 75;
+            // 
+            // Acao
+            // 
+            Acao.HeaderText = "Ação";
+            Acao.Image = (Image)resources.GetObject("Acao.Image");
+            Acao.Name = "Acao";
+            Acao.ReadOnly = true;
+            Acao.Width = 50;
+            // 
             // fVendas
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -621,13 +623,13 @@
         public Label lblTroco;
         public Label lblValorTotal;
         public TextBox tbNum;
-        private DataGridViewImageColumn Img;
-        private DataGridViewTextBoxColumn Nome;
-        private DataGridViewTextBoxColumn Valor;
-        private DataGridViewImageColumn Acao;
         public Label lblDesc;
         public Krypton.Toolkit.KryptonButton kbtnCancelarVenda;
         public PictureBox pbPix;
         public Label lblValorSemDesconto;
+        private DataGridViewImageColumn Img;
+        private DataGridViewTextBoxColumn Nome;
+        private DataGridViewTextBoxColumn Valor;
+        private DataGridViewImageColumn Acao;
     }
 }

@@ -8,7 +8,7 @@ namespace SisLoja
 {
     public class modeloVenda
     {
-        int id, clienteid, tipopagamento;
+        int id, clienteid, tipopagamento, numparcelas;
         decimal valorvenda, descontos, valorpago;
         DateTime data;
         
@@ -46,6 +46,11 @@ namespace SisLoja
         {
             get { return descontos; }
             set { descontos = value; }
+        }
+        public int NumParcelas
+        {
+            get { return numparcelas; }
+            set { numparcelas = value; }
         }
     }
 }

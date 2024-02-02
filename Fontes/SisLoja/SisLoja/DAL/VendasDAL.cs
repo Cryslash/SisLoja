@@ -146,11 +146,11 @@ namespace SisLoja
                   if (dadosvenda.ClienteId != 0)
                     qr += "ClienteID,";
 
-                qr += "TipoPagamento,ValorSemDesc,ValorPago,Descontos) VALUES(@id,@data,";
+                qr += "TipoPagamento,ValorSemDesc,ValorPago,Descontos,NumeroParcelas) VALUES(@id,@data,";
                 if (dadosvenda.ClienteId != 0)
                     qr += "@clienteid,";
 
-                qr += "@tipopgto,@valorvenda,@valorpago,@descontos);";
+                qr += "@tipopgto,@valorvenda,@valorpago,@descontos,@numparcelas);";
                 foreach (modeloListaDeProdutos produto in listaprodutos)
                 {
                     //dividindo a string Nome em 3 partes, a terceira parte(índice 2) possui a informação do número
@@ -171,6 +171,7 @@ namespace SisLoja
                 qrComando.Parameters.AddWithValue("@valorvenda", dadosvenda.ValorVenda);
                 qrComando.Parameters.AddWithValue("@valorpago", dadosvenda.ValorPago);
                 qrComando.Parameters.AddWithValue("@descontos", dadosvenda.Descontos);
+                qrComando.Parameters.AddWithValue("@numparcelas", dadosvenda.NumParcelas);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
@@ -190,7 +191,7 @@ namespace SisLoja
 
                 //SqlCommand qrComando = new SqlCommand("SELECT v.ID as Cód,v.Data,c.Nome as Cliente,v.TipoPagamento as Pagamento,v.ValorSemDesc as " +
                 SqlCommand qrComando = new SqlCommand("SELECT v.ID as Cód,v.Data,c.Nome as Cliente,tp.tipo as Pagamento,v.ValorSemDesc as " +
-                    "'ValorSemDesc.',v.Descontos,v.ValorPago FROM Vendas v, Clientes c, TipoPagamento tp WHERE v.ClienteID = c.ID AND VendaCancelada = 0 AND " +
+                    "'ValorSemDesc.',v.Descontos,v.ValorPago,v.NumeroParcelas AS 'NumParcelas' FROM Vendas v, Clientes c, TipoPagamento tp WHERE v.ClienteID = c.ID AND VendaCancelada = 0 AND " +
                     "v.ID > 1234 AND tp.ID = v.TipoPagamento ORDER BY v.ID DESC", conexao);
                 DataTable dt = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();

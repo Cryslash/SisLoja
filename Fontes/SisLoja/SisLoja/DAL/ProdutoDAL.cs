@@ -241,8 +241,9 @@ namespace SisLoja
             {
                 string server = StringServer();
                 conexao = new SqlConnection(server);
-                String qr = "SELECT iv.ID, p.img AS 'Imagem', p.CodBar AS 'C. Barras', p.Nome AS 'Produto', iv.Num FROM ItemsVenda iv, Vendas v, Produtos p " +
-                    "WHERE v.ID = iv.VendaID AND p.ID = iv.ProdID AND v.ID = @id AND iv.FeitoTroca = 0;";
+                String qr = "SELECT iv.ID, p.img AS 'Imagem', p.CodBar + ' - ' + p.Nome + ' ' + p.Modelo + ' ' + p.Referencia AS 'Produto', " +
+                    "iv.Num, p.PrecoVenda FROM ItemsVenda iv, Vendas v, Produtos p WHERE v.ID = iv.VendaID AND p.ID = iv.ProdID AND v.ID = @id " +
+                    "AND iv.FeitoTroca = 0;";
                 SqlCommand qrComando = new SqlCommand(qr, conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
                 SqlDataAdapter dados = new SqlDataAdapter();

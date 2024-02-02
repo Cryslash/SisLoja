@@ -1,6 +1,6 @@
 ﻿--- #=-==-=--=-=-==-=-=--=-=-=-=-=-=-=-==-=-=-#
 -- #          <SisLoja - DataBase>             #
--- #    Copyright (C) <2023-2023> <CL-Dev>     #
+-- #    Copyright (C) <2023-2024> <CL-Dev>     #
 -- #		                                   #
 -- #       | C | L | - | D | e | v | �         #
 -- #       ������ By Crystofher Lins.�        #
@@ -9,7 +9,6 @@ CREATE DATABASE SisLoja;
 GO
 USE SisLoja;
 GO
-
 
 --#Para excluir o DB
 --USE master;
@@ -22,7 +21,7 @@ GO
 --EXEC sp_rename 'Definicoes.TaxaParcelado', 'DescCredito', 'COLUMN';
 
 --#Adicionar Coluna
---ALTER TABLE Definicoes ADD DescDinheiro DECIMAL(10,2) DEFAULT(0);
+--ALTER TABLE ItemsVenda ADD FeitoTroca CHAR(1) NOT NULL DEFAULT(0);
 
 
 
@@ -119,6 +118,7 @@ TipoPagamento INT,
 ValorSemDesc DECIMAL(10,2) NOT NULL DEFAULT(0),
 ValorPago DECIMAL(10,2) NOT NULL DEFAULT(0),
 Descontos DECIMAL(10,2) NOT NULL DEFAULT(0),
+NumeroParcelas INT DEFAULT(0),
 VendaCancelada INT DEFAULT(0)
 )
 INSERT INTO Vendas (ID) Values(1234);
@@ -129,7 +129,8 @@ CREATE TABLE ItemsVenda(
 ID INT IDENTITY PRIMARY KEY NOT NULL,
 VendaID INT FOREIGN KEY REFERENCES Vendas(ID),
 ProdID INT FOREIGN KEY REFERENCES Produtos(ID),
-Num INT
+Num INT,
+FeitoTroca CHAR(1) NOT NULL DEFAULT(0)
 )
 END
 IF NOT EXISTS (SELECT 1 FROM SYS.COLUMNS WHERE OBJECT_ID = OBJECT_ID(N'Definicoes') AND NAME = N'ID')
@@ -177,7 +178,7 @@ SELECT iv.VendaID AS 'Cód. Venda', p.CodBar AS 'Código Barras', p.Nome AS 'Pro
 FROM ItemsVenda iv, Vendas v, Produtos p WHERE v.ID = iv.VendaID AND p.ID = iv.ProdID AND v.ID = 1250;
 
 
-UPDATE Vendas SET VendaCancelada = 0 WHERE ID = 1235;
+UPDATE Vendas SET TipoPagamento = 4, Descontos = 0, NumeroParcelas = 3 WHERE ID = 1333;
 UPDATE Vendas SET TipoPagamento = 3 WHERE ID = 1237;
 GO
 SELECT * FROM Produtos;
