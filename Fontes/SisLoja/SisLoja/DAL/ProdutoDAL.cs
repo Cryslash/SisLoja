@@ -243,7 +243,7 @@ namespace SisLoja
                 conexao = new SqlConnection(server);
                 String qr = "SELECT iv.ID, p.img AS 'Imagem', p.CodBar + ' - ' + p.Nome + ' ' + p.Modelo + ' ' + p.Referencia AS 'Produto', " +
                     "iv.Num, p.PrecoVenda FROM ItemsVenda iv, Vendas v, Produtos p WHERE v.ID = iv.VendaID AND p.ID = iv.ProdID AND v.ID = @id " +
-                    "AND iv.FeitoTroca = 0;";
+                    "AND iv.FeitoTroca != 1;";
                 SqlCommand qrComando = new SqlCommand(qr, conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
                 SqlDataAdapter dados = new SqlDataAdapter();
@@ -284,7 +284,7 @@ namespace SisLoja
             }
         }
 
-        public void Fazer_Troca(modeloProduto produto, int codtroca, int codvenda)
+        public void Fazer_Troca(modeloProduto produto, int codtroca, int codvenda, int tipopgto)
         {
             try
             {
@@ -292,7 +292,8 @@ namespace SisLoja
                 conexao = new SqlConnection(server);
 
                 string num = "Num" + produto.Num;
-                string qr = "BEGIN TRANSACTION; INSERT INTO ItemsVenda(VendaID, ProdID, Num) Values(@codvenda, @prod, @num) ";
+                string qr = "BEGIN TRANSACTION; INSERT INTO ItemsVenda(VendaID, ProdID, Num, FeitoTroca, TipoPagamento) " +
+                    "Values(@codvenda, @prod, @num, 2, @tipopgto) ";
                 qr += "UPDATE ItemsVenda set FeitoTroca = 1 WHERE ID = @codtroca; ";
                 qr += string.Format("UPDATE Estoque SET {0} = {0} - 1 WHERE ProdID = @prod; COMMIT", num);
 
@@ -300,11 +301,37 @@ namespace SisLoja
                 qrComando.Parameters.AddWithValue("@codvenda", codvenda);
                 qrComando.Parameters.AddWithValue("@prod", produto.Id);
                 qrComando.Parameters.AddWithValue("@num", produto.Num);
+                qrComando.Parameters.AddWithValue("@tipopgto", tipopgto);
                 qrComando.Parameters.AddWithValue("@codtroca", codtroca);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
 
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public DataTable Retornar_Dados_Troca(string codvenda)
+        {
+            try
+            {
+                string server = StringServer();
+                conexao = new SqlConnection(server);
+                String qr = "SELECT p.CodBar + ' - ' + p.Nome + ' ' + p.Modelo + ' ' + p.Referencia AS 'Produto', " +
+                    "iv.Num, p.PrecoVenda, iv.FeitoTroca, iv.TipoPagamento FROM ItemsVenda iv, Vendas v, Produtos p WHERE v.ID = iv.VendaID " +
+                    "AND p.ID = iv.ProdID AND v.ID = @codvenda;";
+                SqlCommand qrComando = new SqlCommand(qr,conexao);
+                qrComando.Parameters.AddWithValue("@codvenda", codvenda);
+                SqlDataAdapter dados =  new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                DataTable dt = new DataTable();
+                conexao.Open();
+                dados.Fill(dt);
+                conexao.Close();
+                return dt;
             }
             catch (Exception erro)
             {

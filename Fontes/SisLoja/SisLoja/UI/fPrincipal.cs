@@ -97,6 +97,8 @@ namespace SisLoja
             pDashArea.Controls.Clear();
             pDashArea.Controls.Add(instanciavenda);
             instanciavenda.Show();
+            if(instanciavenda.dtProdutos.ColumnCount > 4)
+            instanciavenda.dtProdutos.Columns.Remove("ID");
             instanciavenda.tbCodBar.Focus();
         }
 

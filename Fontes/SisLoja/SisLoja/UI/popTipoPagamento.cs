@@ -235,26 +235,33 @@ namespace SisLoja.UI
         {
             if (e.KeyCode == Keys.Enter)
             {
-                fVendas.numparcelas = Convert.ToInt32(((TextBox)sender).Text);
-                if (fVendas.numparcelas > 3)
+                //fVendas.numparcelas = Convert.ToInt32(((TextBox)sender).Text);
+                fVendas.dadosvenda.NumParcelas = Convert.ToInt32(((TextBox)sender).Text); //<---
+                //if (fVendas.numparcelas > 3) 
+                if (fVendas.dadosvenda.NumParcelas > 3) //<---
                 {
                     modeloCFG cfg = cfgBLL.Ler_CFG_DAL();
                     fvendas.lblValorTotal.Text = fvendas.valortotal.ToString();
-                    decimal juros = Convert.ToDecimal(ObterPorcentagemCobrada(fVendas.numparcelas));
+                    //decimal juros = Convert.ToDecimal(ObterPorcentagemCobrada(fVendas.numparcelas));
+                    decimal juros = Convert.ToDecimal(ObterPorcentagemCobrada(fVendas.dadosvenda.NumParcelas)); //<---
                     //fvendas.valortotal = Math.Round(fvendas.valortotal + fvendas.valortotal * juros/100,2);
                     decimal valortemp = Math.Round(fvendas.valortotal + fvendas.valortotal * juros / 100, 2);
                     fvendas.lblValorTotal.Text = Convert.ToString(valortemp);
                     fvendas.lblDesc.Text = string.Format("Total de juros: R$ {0}", valortemp -
                         Convert.ToDecimal(fvendas.lblValorSemDesconto.Text.Replace("Valor s/ Desc.: R$ ", "")));
                     fvendas.lblDesc.Visible = true;
-                    fvendas.lblTroco.Text = string.Format("Valor da Parcela: R$: {0}", Math.Round(valortemp / fVendas.numparcelas, 2));
+                    //fvendas.lblTroco.Text = string.Format("Valor da Parcela: R$: {0}", Math.Round(valortemp / fVendas.numparcelas, 2));
+                    fvendas.lblTroco.Text = string.Format("Valor da Parcela: R$: {0}", Math.Round(valortemp / fVendas.dadosvenda.NumParcelas, 2)); //<---
                 }
-                if (fVendas.numparcelas <= 3)
+                //if (fVendas.numparcelas <= 3)
+                if (fVendas.dadosvenda.NumParcelas <= 3) //<---
                 {
-                    fvendas.lblTroco.Text = string.Format("Valor da Parcela: R$: {0}", Math.Round(fvendas.valortotal / fVendas.numparcelas, 2));
+                    //fvendas.lblTroco.Text = string.Format("Valor da Parcela: R$: {0}", Math.Round(fvendas.valortotal / fVendas.numparcelas, 2));
+                    fvendas.lblTroco.Text = string.Format("Valor da Parcela: R$: {0}", Math.Round(fvendas.valortotal / fVendas.dadosvenda.NumParcelas, 2)); //<---
                 }
                 fvendas.lblTroco.Visible = true;
-                fvendas.lblValorPago.Text = string.Format("Número de Parcelas: {0}", fVendas.numparcelas);
+                //fvendas.lblValorPago.Text = string.Format("Número de Parcelas: {0}", fVendas.numparcelas);
+                fvendas.lblValorPago.Text = string.Format("Número de Parcelas: {0}", fVendas.dadosvenda.NumParcelas); //<---
                 fvendas.lblValorPago.Visible = true;
                 this.Close();
             }

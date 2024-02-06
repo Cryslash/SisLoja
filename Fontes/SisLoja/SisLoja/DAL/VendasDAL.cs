@@ -156,8 +156,8 @@ namespace SisLoja
                     //dividindo a string Nome em 3 partes, a terceira parte(índice 2) possui a informação do número
                     //ex: 7890333910205 - Sandalia BeautyMoon 1020 - num38
                     string[] num = produto.Nome.Split('-');
-                    qr += string.Format("INSERT INTO ItemsVenda (VendaID,ProdID,Num) VALUES({0},{1},{2});", dadosvenda.Id, produto.ID,
-                        num[2].Replace("Num", ""));
+                    qr += string.Format("INSERT INTO ItemsVenda (VendaID,ProdID,Num,TipoPagamento) VALUES({0},{1},{2},{3});", dadosvenda.Id, produto.ID,
+                        num[2].Replace("Num", ""),dadosvenda.TipoPagamento);
 
                     qr += string.Format("UPDATE Estoque SET {0} = {0} - 1 WHERE ProdID = {1};", num[2], produto.ID);
                 }
@@ -181,6 +181,31 @@ namespace SisLoja
                 throw erro;
             }
         }
+        public void Atualizar_Venda(modeloVenda dadosvenda)
+        {
+            try
+            {
+                string server = StringServer();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("UPDATE Vendas SET Data = @data, TipoPagamento = @pgto, ValorSemDesc = @valortotal, " +
+                    "ValorPago = @valorpago, Descontos = @desc WHERE ID = @id", conexao);
+                qrComando.Parameters.AddWithValue("@data",DateTime.Now);
+                qrComando.Parameters.AddWithValue("@pgto", dadosvenda.TipoPagamento);
+                qrComando.Parameters.AddWithValue("@valortotal", dadosvenda.ValorVenda);
+                qrComando.Parameters.AddWithValue("@valorpago", dadosvenda.ValorPago);
+                qrComando.Parameters.AddWithValue("@desc", dadosvenda.Descontos);
+                qrComando.Parameters.AddWithValue("@id", dadosvenda.Id);
+
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
 
         public DataTable CarregarVendas()
         {

@@ -18,8 +18,11 @@ namespace SisLoja.UI
         modeloProduto produto = new modeloProduto();
         VendasBLL VendaBLL = new VendasBLL();
         produtoBLL ProdutoBLL = new produtoBLL();
+        public static modeloVenda dadosvenda = new modeloVenda();
         bool estornarcartao = false;
-
+        public static decimal saldo, diferenca;
+        public static decimal descontodiferenca = 0;
+        
         public fConVendas()
         {
             InitializeComponent();
@@ -127,7 +130,9 @@ namespace SisLoja.UI
         private void Desabilitar_Acao()
         {
             ktbCodeBar.Text = string.Empty;
+            ktbCodeBar.Enabled = false;
             ktbNum.Text = string.Empty;
+            ktbNum.Enabled = false;
             ktbPesquisar.Enabled = true;
             kbtnConfirmar.Enabled = false;
             kbtnCancelar.Enabled = false;
@@ -186,34 +191,92 @@ namespace SisLoja.UI
             }
         }
 
-        private void Fazer_Troca()
+        private void Trocar_Produto()
+        {
+            int codtroca = int.Parse(dtProdutos.SelectedRows[0].Cells[0].Value.ToString());
+            int codvenda = int.Parse(dtVendas.SelectedRows[0].Cells[0].Value.ToString());
+            ProdutoBLL.Fazer_TrocaDAL(produto, codtroca, codvenda,dadosvenda.TipoPagamento);  //(produto a ser entregue, produto recolhido, codigo da venda)
+            ktbCodeBar.Text = string.Empty;
+            ktbCodeBar.Enabled = false;
+            ktbNum.Text = string.Empty;
+            ktbNum.Enabled = false;
+            kbtnConfirmar.Enabled = false;
+            kbtnCancelar.Enabled = false;
+            dtProdutos.Columns.Clear();
+            dtProdutos.Enabled = true;
+            dtVendas.Enabled = true;
+            //CarregarVendas();
+            EventArgs e = new EventArgs();
+            dtVendas_Click(dtVendas, e);
+        }
+
+        private void Iniciar_Troca()
         {
             if (VendaBLL.Numero_DisponivelDAL(ktbCodeBar.Text, int.Parse(ktbNum.Text), 1))
             {
                 if (MessageBox.Show("Deseja Realizar a Troca?", "Mensagem do Sistema.", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
+                    dadosvenda.Id = Convert.ToInt32(dtVendas.SelectedRows[0].Cells[0].Value.ToString());
                     produto.CodBar = ktbCodeBar.Text;  //produto a ser entregue
                     produto.Num = int.Parse(ktbNum.Text);
                     int id = ProdutoBLL.RetornarIDDAL(produto.CodBar);
                     if (id > 0)
                         produto.Id = id;
+                    DataTable dt = ProdutoBLL.Pesquisar_ProdutoDAL(produto.CodBar);
+                    if (dt != null)
+                    {
+                        foreach(DataRow row in dt.Rows)
+                        {
+                            produto.PrecoVenda = Convert.ToDecimal(row[8].ToString());
+                        }
 
-                    int codtroca = int.Parse(dtProdutos.SelectedRows[0].Cells[0].Value.ToString());
-                    int codvenda = int.Parse(dtVendas.SelectedRows[0].Cells[0].Value.ToString());
-                    ProdutoBLL.Fazer_TrocaDAL(produto, codtroca, codvenda);  //(produto a ser entregue, produto recolhido, codigo da venda)
+                    }                    
+                    saldo = Convert.ToDecimal(dtProdutos.SelectedRows[0].Cells[4].Value.ToString());
+                    diferenca = produto.PrecoVenda - saldo;
 
-                    ktbCodeBar.Text = string.Empty;
-                    ktbCodeBar.Enabled = false;
-                    ktbNum.Text = string.Empty;
-                    ktbNum.Enabled = false;
-                    kbtnConfirmar.Enabled = false;
-                    kbtnCancelar.Enabled = false;
-                    dtProdutos.Columns.Clear();
-                    dtProdutos.Enabled = true;
-                    dtVendas.Enabled = true;
-                    //CarregarVendas();
-                    EventArgs e = new EventArgs();
-                    dtVendas_Click(dtVendas, e);
+                    //Verificar diferença dos preços
+                    //Se o produto a ser entregue tem um valor maior que o produto recolhido
+                    if (saldo < produto.PrecoVenda)
+                    {
+                        popTroca poptroca = new popTroca();
+                        poptroca.fconvendas = this;
+                        poptroca.StartPosition = FormStartPosition.CenterParent;
+                        poptroca.lbltextopgto.Text = string.Format("Valor sem descontos R${0}?", Convert.ToString(diferenca));
+                        poptroca.ShowDialog(this);
+                        
+                    }
+                    //Se o produto a ser entregue tem o mesmo valor que o produto recolhido
+                    if (saldo == produto.PrecoVenda)
+                    {
+                        //diferenca = 0;
+                        dadosvenda.Data = DateTime.Now;
+                        dadosvenda.TipoPagamento = 6;
+                        dadosvenda.ValorVenda = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[4].Value.ToString());
+                        dadosvenda.Descontos = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[5].Value.ToString());
+                        dadosvenda.ValorPago = 0;
+                        VendaBLL.Atualizar_VendaDAL(dadosvenda);
+                        Trocar_Produto();
+                    }
+                    //Se o produto a ser entregue tem um valor menor que o produto recolhido
+                    if( saldo > produto.PrecoVenda)
+                    {
+                        //diferenca = produto.PrecoVenda - saldo;
+                        dadosvenda.Data = DateTime.Now;
+                        dadosvenda.TipoPagamento = 6;
+                        //dadosvenda.ValorVenda = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[4].Value.ToString());
+                        //dadosvenda.Descontos = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[5].Value.ToString());
+                        dadosvenda.ValorVenda = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[4].Value.ToString()) - saldo + produto.PrecoVenda;
+                        //dadosvenda.Descontos = produto.PrecoVenda * Retornar_Desconto(dtVendas.SelectedRows[0].Cells[3].Value.ToString()) /100;
+                        dadosvenda.Descontos = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[5].Value.ToString()) -
+                            saldo * Retornar_Desconto(dtVendas.SelectedRows[0].Cells[3].Value.ToString()) / 100 +
+                            produto.PrecoVenda * Retornar_Desconto("Dinheiro")/100;
+
+                        //dadosvenda.ValorPago = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[4].Value.ToString()) - 
+                        //    Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[5].Value.ToString());
+                        dadosvenda.ValorPago = 0;
+                        VendaBLL.Atualizar_VendaDAL(dadosvenda);
+                        Trocar_Produto();
+                    }
                 }
             }
             else
@@ -222,6 +285,42 @@ namespace SisLoja.UI
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 ktbNum.Text = string.Empty;
                 ktbNum.Focus();
+            }
+        }
+
+        public void pagamento_diferenca()
+        {
+            if (MessageBox.Show("Realizar pagamento?", "Mensagem do Sistema", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                
+                decimal descontos = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[5].Value.ToString());
+                decimal valorpago = diferenca;
+                                
+                dadosvenda.ValorVenda = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[4].Value.ToString()) + diferenca;
+                dadosvenda.Descontos = descontos + descontodiferenca;
+
+                FrmPagamento fpag = new FrmPagamento();
+                fpag.dadosvenda = dadosvenda;
+                if (dadosvenda.NumParcelas > 3)
+                    fpag.valortotal = dadosvenda.ValorPago;
+                else
+                {
+                    dadosvenda.ValorPago = valorpago;
+                    fpag.valortotal = diferenca - descontodiferenca;
+                }
+                FrmPagamento.confirmapagamento = 0;
+                fpag.StartPosition = FormStartPosition.CenterParent;
+                fpag.ShowDialog(this);
+                if (FrmPagamento.confirmapagamento == 0)
+                {
+                    Trocar_Produto();
+                    dadosvenda.TipoPagamento = 6;
+                    VendaBLL.Atualizar_VendaDAL(dadosvenda);
+                }
+                else
+                {
+                    MessageBox.Show("Transação não Autorizada. Cód: " + FrmPagamento.confirmapagamento, "Mensagem do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
 
@@ -254,7 +353,7 @@ namespace SisLoja.UI
             if (e.KeyCode == Keys.Enter)
             {
                 if (ktbCodeBar.Text != string.Empty & ktbNum.Text != string.Empty)
-                    Fazer_Troca();
+                    Iniciar_Troca();
             }
         }
 
@@ -267,11 +366,19 @@ namespace SisLoja.UI
 
         private void kbtnTrocar_Click(object sender, EventArgs e)
         {
-            Desabilitar_Botoes();
-            Habilitar_Acao();
-            ktbCodeBar.Enabled = true;
-            ktbNum.Enabled = true;
-            ktbCodeBar.Focus();
+            if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() != "Saldo")
+            {
+                Desabilitar_Botoes();
+                Habilitar_Acao();
+                ktbCodeBar.Enabled = true;
+                ktbNum.Enabled = true;
+                ktbCodeBar.Focus();
+            }
+            else
+            {
+                MessageBox.Show("Apenas uma troca é permitida atraves do sistema.","Mensagem do Sistema.",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
         private void kbtnCancelar_Click(object sender, EventArgs e)
@@ -282,7 +389,7 @@ namespace SisLoja.UI
         private void kbtnConfirmar_Click(object sender, EventArgs e)
         {
             if (ktbCodeBar.Text != string.Empty & ktbNum.Text != string.Empty)
-                Fazer_Troca();
+                Iniciar_Troca();
         }
 
         CfgBLL cfgBLL = new CfgBLL();
@@ -305,6 +412,10 @@ namespace SisLoja.UI
         int altura = 325;
         private void PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
         {
+            decimal valornovoitem = 0;
+            decimal valortotaltroca = 0;
+            decimal saldo = 0;
+            int codtipopgto = 0; // para calcular o desconto da diferença.
             StringBuilder cupomBuilder = new StringBuilder();
 
             cupomBuilder.AppendLine("");
@@ -317,27 +428,73 @@ namespace SisLoja.UI
             cupomBuilder.AppendLine(new string('-', 69)); // Linha separadora
             cupomBuilder.AppendLine("Cód.   Barras   -   Produto   -  Qtd.  -   Preço");
 
-            foreach (DataGridViewRow row in dtProdutos.Rows)
+            //Cupom para trocas de produtos.
+            if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() == "Saldo")
             {
-                string produto = string.Format("{0} - Num{1}", row.Cells[2].Value.ToString(), row.Cells[3].Value.ToString());
-                string quantidade = "1";
-                string preco = row.Cells[4].Value.ToString();
-                string linhaProduto = $"{produto} x{quantidade} - R${preco}";
+                string item;
+                DataTable dadoscupom = ProdutoBLL.Retornar_Dados_TrocaDAL(dtVendas.SelectedRows[0].Cells[0].Value.ToString());
 
-                // Dividir a linha do produto em várias linhas com 44 caracteres
-                int maxCharactersPerLine = 44;
-                int startIndex = 0;
-
-                while (startIndex < linhaProduto.Length)
+                foreach(DataRow row in dadoscupom.Rows)
                 {
-                    int charactersInLine = Math.Min(maxCharactersPerLine, linhaProduto.Length - startIndex);
-                    string linhaParcial = linhaProduto.Substring(startIndex, charactersInLine);
-                    cupomBuilder.AppendLine(linhaParcial);
-                    startIndex += charactersInLine;
-                }
-                altura += 25;
-            }
+                    item = string.Format("{0} - Num{1} x1 - R${2}", row[0], row[1], row[2]);
+                    if (row[3].ToString() == "1")
+                    {
+                        item += " (troca devolvido)";
+                        saldo += Math.Truncate((Convert.ToDecimal(row[2]) - Convert.ToDecimal(row[2]) *
+                            Retornar_Desconto(Retornar_Tipo_Pagamento(Convert.ToInt32(row[4]))) / 100)*100)/100;
+                    }
+                    if (row[3].ToString() == "0")
+                    {
+                        saldo += Math.Truncate((Convert.ToDecimal(row[2]) - Convert.ToDecimal(row[2]) *
+                           Retornar_Desconto(Retornar_Tipo_Pagamento(Convert.ToInt32(row[4]))) / 100) * 100) / 100;
+                        valortotaltroca += Convert.ToDecimal(row[2]);
+                    }
+                    if (row[3].ToString() == "2")
+                    {
+                        item += " (troca entregue)";
+                        valortotaltroca += Convert.ToDecimal(row[2]);
+                        valornovoitem += Convert.ToDecimal(row[2]);
+                        codtipopgto = Convert.ToInt32(row[4]);
+                    }
 
+                    // Dividir a linha do produto em várias linhas com 44 caracteres
+                    int maxCharactersPerLine = 44;
+                    int startIndex = 0;
+
+                    while (startIndex < item.Length)
+                    {
+                        int charactersInLine = Math.Min(maxCharactersPerLine, item.Length - startIndex);
+                        string linhaParcial = item.Substring(startIndex, charactersInLine);
+                        cupomBuilder.AppendLine(linhaParcial);
+                        startIndex += charactersInLine;
+                    }
+                    altura += 25;
+                }
+            }
+            //Cupom para reimpressão sem trocas.
+            else
+            {
+                foreach (DataGridViewRow row in dtProdutos.Rows)
+                {
+                    string produto = string.Format("{0} - Num{1}", row.Cells[2].Value.ToString(), row.Cells[3].Value.ToString());
+                    string quantidade = "1";
+                    string preco = row.Cells[4].Value.ToString();
+                    string linhaProduto = $"{produto} x{quantidade} - R${preco}";
+
+                    // Dividir a linha do produto em várias linhas com 44 caracteres
+                    int maxCharactersPerLine = 44;
+                    int startIndex = 0;
+
+                    while (startIndex < linhaProduto.Length)
+                    {
+                        int charactersInLine = Math.Min(maxCharactersPerLine, linhaProduto.Length - startIndex);
+                        string linhaParcial = linhaProduto.Substring(startIndex, charactersInLine);
+                        cupomBuilder.AppendLine(linhaParcial);
+                        startIndex += charactersInLine;
+                    }
+                    altura += 25;
+                }
+            }
             cupomBuilder.AppendLine(new string('-', 69)); // Linha separadora
 
             decimal valortotal = Convert.ToDecimal(dtVendas.SelectedRows[0].Cells[4].Value.ToString());
@@ -348,24 +505,24 @@ namespace SisLoja.UI
             if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() == "Dinheiro")
             {
                 cupomBuilder.AppendLine("Total sem Desc.:  R$ " + valortotal);
-                cupomBuilder.AppendLine("Descontos:            R$ " + descontos);
-                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - descontos));
-                cupomBuilder.AppendLine("Valor Pago:         R$ " + valorpago);
-                cupomBuilder.AppendLine("Troco:              R$ " + Convert.ToString(valorpago + descontos - valortotal));
+                cupomBuilder.AppendLine("Descontos:           R$ " + descontos);
+                cupomBuilder.AppendLine("Valor Final:           R$ " + Convert.ToString(valortotal - descontos));
+                cupomBuilder.AppendLine("Valor Pago:          R$ " + valorpago);
+                cupomBuilder.AppendLine("Troco:                   R$ " + Convert.ToString(valorpago + descontos - valortotal));
             }
             if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() == "Pix")
             {
                 cupomBuilder.AppendLine("Forma de pagamento:     Pix");
                 cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
                 cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(descontos));
-                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - descontos));
+                cupomBuilder.AppendLine("Valor Final:           R$ " + Convert.ToString(valortotal - descontos));
             }
             if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() == "Crédito")
             {
                 cupomBuilder.AppendLine("Forma de pagamento:     Crédito à vista");
                 cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
                 cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(descontos));
-                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - descontos));
+                cupomBuilder.AppendLine("Valor Final:           R$ " + Convert.ToString(valortotal - descontos));
             }
             if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() == "Parcelado")
             {
@@ -379,7 +536,34 @@ namespace SisLoja.UI
                 cupomBuilder.AppendLine("Forma de pagamento:     Débito");
                 cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
                 cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(descontos));
-                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - descontos));
+                cupomBuilder.AppendLine("Valor Final:           R$ " + Convert.ToString(valortotal - descontos));
+            }
+            if (dtVendas.SelectedRows[0].Cells[3].Value.ToString() == "Saldo")
+            {
+                cupomBuilder.AppendLine("Total sem Desc.:       R$ " + valortotaltroca);
+                if (valornovoitem - descontos == saldo)
+                {
+                    cupomBuilder.AppendLine("Descontos:                R$ " + Convert.ToString(descontos));
+                    cupomBuilder.AppendLine("Saldo de Troca:        R$ " + Convert.ToString(saldo));
+                    cupomBuilder.AppendLine("Pgto Diferença:        R$ " + Convert.ToString(valortotal - descontos - saldo));
+                }
+                
+                if (saldo > valortotaltroca - descontos)
+                {                   
+                    cupomBuilder.AppendLine("Descontos:                R$ " + Convert.ToString(descontos));
+                    cupomBuilder.AppendLine("Saldo de Troca:        R$ " + saldo);
+                    descontos = Math.Round(valortotaltroca * Retornar_Desconto("Dinheiro") /100,2);
+                    cupomBuilder.AppendLine("Valor Reembolso:     R$ " + Convert.ToString(saldo + descontos - valortotaltroca));
+                }
+                
+                if (saldo < valortotaltroca - descontos)
+                {
+                    cupomBuilder.AppendLine("Saldo de Troca:        R$ " + Convert.ToString(saldo));
+                    descontos = Math.Round(((saldo * 10 / 100) + (valortotaltroca - saldo) * 
+                        Retornar_Desconto(Retornar_Tipo_Pagamento(codtipopgto)) / 100),2);
+                    cupomBuilder.AppendLine("Descontos:               R$ " + descontos);
+                    cupomBuilder.AppendLine("Pgto Diferença:        R$ " + Convert.ToString(valortotal - saldo - descontos));
+                }
             }
 
             cupomBuilder.AppendLine("");
@@ -400,6 +584,7 @@ namespace SisLoja.UI
             Image logo;
             logo = Image.FromFile(cfg.Logo);
             e.Graphics.DrawImage(logo, 180, altura);
+            altura = 325;
         }
 
         private void kbtnCupom_Click(object sender, EventArgs e)
@@ -409,6 +594,36 @@ namespace SisLoja.UI
             {
                 ImprimirCupom();
             }
+        }
+
+        private decimal Retornar_Desconto(string tipopagamento)
+        {
+            cfg = cfgBLL.Ler_CFG_DAL();
+            if (tipopagamento == "Dinheiro")
+                return cfg.DescDin;
+            if (tipopagamento == "Pix")
+                return cfg.DescPix;
+            if (tipopagamento == "Crédito")
+                return cfg.DescCred;
+            if (tipopagamento == "Parcelado")
+                return 0;
+            if (tipopagamento == "Débito")
+                return cfg.DescDeb;
+            return 0;
+        }
+        private string Retornar_Tipo_Pagamento(int cod)
+        {
+            if (cod == 1)
+                return "Dinheiro";
+            if (cod == 2)
+                return "Pix";
+            if (cod == 3)
+                return "Crédito";
+            if (cod == 4)
+                return "Parcelado";
+            if (cod == 5)
+                return "Débito";
+            return "inválido";
         }
     }
 }

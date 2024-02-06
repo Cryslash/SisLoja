@@ -66,9 +66,14 @@ namespace SisLoja
         {
             return DAL.RetornarId(codbar);
         }
-        public void Fazer_TrocaDAL(modeloProduto produto, int codtroca, int codvenda)
+        public void Fazer_TrocaDAL(modeloProduto produto, int codtroca, int codvenda, int tipopgto)
         {
-            DAL.Fazer_Troca(produto, codtroca, codvenda);
+            DAL.Fazer_Troca(produto, codtroca, codvenda, tipopgto);
+        }
+        public DataTable Retornar_Dados_TrocaDAL(string codvenda)
+        {
+            DataTable dt = DAL.Retornar_Dados_Troca(codvenda);
+            return dt;
         }
     }
 }

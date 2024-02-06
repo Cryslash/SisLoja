@@ -20,6 +20,7 @@ namespace SisLoja
         public static byte[] amount = new byte[12];
         public decimal valortotal;
         public int tipopagamento;
+        public modeloVenda dadosvenda = new modeloVenda();  //<---
         public static int confirmapagamento;
         public bool estorno = false;
         public string codestorno;
@@ -127,7 +128,8 @@ namespace SisLoja
                     byte[] codvenda;
                     if (estorno == false)
                     {
-                        codvenda = Encoding.ASCII.GetBytes(fVendas.dadosvenda.Id.ToString());
+                        //codvenda = Encoding.ASCII.GetBytes(fVendas.dadosvenda.Id.ToString());
+                        codvenda = Encoding.ASCII.GetBytes(dadosvenda.Id.ToString()); //<---
                     }
                     else
                     {
@@ -145,7 +147,8 @@ namespace SisLoja
 
                     //switch (FrmCompras.tipoPagamento)
                     //switch (fVendas.dadosvenda.TipoPagamento)
-                    switch (tipopagamento)
+                    //switch (tipopagamento)
+                    switch (dadosvenda.TipoPagamento) //<---
 
                     {
                         case 0:
@@ -190,7 +193,8 @@ namespace SisLoja
                                 resp = SimplePaymentTransaction(
                                             1,
                                             2,
-                                            fVendas.numparcelas,
+                                            //fVendas.numparcelas,
+                                            dadosvenda.NumParcelas,//<---
                                             amount,
                                             codvenda,
                                             ptr
@@ -259,7 +263,8 @@ namespace SisLoja
             {
                 //switch (FrmCompras.tipoPagamento)
                 //switch (fVendas.dadosvenda.TipoPagamento)
-                switch (tipopagamento)
+                //switch (tipopagamento)
+                switch (dadosvenda.TipoPagamento)//<---
                 {
                     case 3: resp = TEFSEG_PaymentCredit(amount); break;
                     case 4: resp = TEFSEG_PaymentDebit(amount); break;

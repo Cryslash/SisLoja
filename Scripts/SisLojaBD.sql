@@ -21,7 +21,7 @@ GO
 --EXEC sp_rename 'Definicoes.TaxaParcelado', 'DescCredito', 'COLUMN';
 
 --#Adicionar Coluna
---ALTER TABLE ItemsVenda ADD FeitoTroca CHAR(1) NOT NULL DEFAULT(0);
+--ALTER TABLE ItemsVenda ADD TipoPagamento INT;
 
 
 
@@ -98,6 +98,7 @@ Num43 INT DEFAULT(0),
 Num44 INT DEFAULT(0) 
 )
 END
+GO
 IF NOT EXISTS (SELECT 1 FROM SYS.COLUMNS WHERE OBJECT_ID = OBJECT_ID(N'Entradas') AND NAME = N'ID')
 BEGIN
 CREATE TABLE Entradas(
@@ -108,6 +109,7 @@ Qtd VARCHAR(300) NOT NULL,
 Preco DECIMAL(10,2) NOT NULL
 )
 END
+GO
 IF NOT EXISTS (SELECT 1 FROM SYS.COLUMNS WHERE OBJECT_ID = OBJECT_ID(N'Vendas') AND NAME = N'ID')
 BEGIN
 CREATE TABLE Vendas(
@@ -123,6 +125,7 @@ VendaCancelada INT DEFAULT(0)
 )
 INSERT INTO Vendas (ID) Values(1234);
 END
+GO
 IF NOT EXISTS (SELECT 1 FROM SYS.COLUMNS WHERE OBJECT_ID = OBJECT_ID(N'ItemsVenda') AND NAME = N'ID')
 BEGIN
 CREATE TABLE ItemsVenda(
@@ -130,9 +133,11 @@ ID INT IDENTITY PRIMARY KEY NOT NULL,
 VendaID INT FOREIGN KEY REFERENCES Vendas(ID),
 ProdID INT FOREIGN KEY REFERENCES Produtos(ID),
 Num INT,
-FeitoTroca CHAR(1) NOT NULL DEFAULT(0)
+TipoPagamento INT,
+FeitoTroca CHAR(1) NOT NULL DEFAULT(0) -- 1-produto devolvido; 2-produto entregue; 0-não feito a troca.
 )
 END
+GO
 IF NOT EXISTS (SELECT 1 FROM SYS.COLUMNS WHERE OBJECT_ID = OBJECT_ID(N'Definicoes') AND NAME = N'ID')
 BEGIN
 CREATE TABLE Definicoes(
@@ -162,6 +167,7 @@ INSERT INTO TipoPagamento (Tipo) VALUES ('Pix');
 INSERT INTO TipoPagamento (Tipo) VALUES ('Crédito');
 INSERT INTO TipoPagamento (Tipo) VALUES ('Parcelado');
 INSERT INTO TipoPagamento (Tipo) VALUES ('Débito');
+INSERT INTO TipoPagamento (Tipo) VALUES ('Saldo');
 END
 
 SELECT * FROM SYS.tables;
@@ -174,14 +180,9 @@ SELECT * FROM ItemsVenda;
 SELECT * FROM Definicoes;
 SELECT * FROM TipoPagamento;
 
-SELECT iv.VendaID AS 'Cód. Venda', p.CodBar AS 'Código Barras', p.Nome AS 'Produto', iv.Num AS 'Número', iv.Qtd AS 'Qtd' 
-FROM ItemsVenda iv, Vendas v, Produtos p WHERE v.ID = iv.VendaID AND p.ID = iv.ProdID AND v.ID = 1250;
 
-
-UPDATE Vendas SET TipoPagamento = 4, Descontos = 0, NumeroParcelas = 3 WHERE ID = 1333;
-UPDATE Vendas SET TipoPagamento = 3 WHERE ID = 1237;
-GO
-SELECT * FROM Produtos;
-
-
-
+--Simulando uma venda crédito avista
+--UPDATE Vendas SET TipoPagamento = 3,Descontos = 1.83 WHERE ID = 1258;
+--SELECT * FROM Vendas;
+--UPDATE ItemsVenda SET TipoPagamento =3 WHERE VendaID = 1258;
+--SELECT * FROM ItemsVenda;

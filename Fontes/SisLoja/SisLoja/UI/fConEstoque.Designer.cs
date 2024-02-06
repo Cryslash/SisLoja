@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(fConEstoque));
             label1 = new Label();
             label2 = new Label();
@@ -164,37 +164,37 @@
             dtEstoque.BorderStyle = BorderStyle.None;
             dtEstoque.CellBorderStyle = DataGridViewCellBorderStyle.None;
             dtEstoque.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(37, 77, 113);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            dataGridViewCellStyle1.ForeColor = Color.White;
-            dataGridViewCellStyle1.Padding = new Padding(0, 7, 0, 7);
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(37, 77, 113);
-            dataGridViewCellStyle1.SelectionForeColor = Color.White;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dtEstoque.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(37, 77, 113);
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            dataGridViewCellStyle4.ForeColor = Color.White;
+            dataGridViewCellStyle4.Padding = new Padding(0, 7, 0, 7);
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(37, 77, 113);
+            dataGridViewCellStyle4.SelectionForeColor = Color.White;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
+            dtEstoque.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dtEstoque.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dtEstoque.Columns.AddRange(new DataGridViewColumn[] { Imagem, CodBar, QrCode, Referencia, Nome, Modelo, Cor, EstoqueMin, PrecoVenda, num44, num43, num42, num41, num40, num39, num38, num37, num36, num35, num34, num33, num32, num31, num30, num29, num28, num27, num26, num25, num24, num23, num22, num21, num20, num19, num18 });
             dtEstoque.Cursor = Cursors.Hand;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(147, 147, 147);
-            dataGridViewCellStyle2.SelectionForeColor = Color.White;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dtEstoque.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = Color.White;
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(147, 147, 147);
+            dataGridViewCellStyle5.SelectionForeColor = Color.White;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
+            dtEstoque.DefaultCellStyle = dataGridViewCellStyle5;
             dtEstoque.EnableHeadersVisualStyles = false;
             dtEstoque.Location = new Point(64, 279);
             dtEstoque.MultiSelect = false;
             dtEstoque.Name = "dtEstoque";
             dtEstoque.ReadOnly = true;
-            dataGridViewCellStyle3.BackColor = SystemColors.Control;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            dataGridViewCellStyle3.ForeColor = SystemColors.Control;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Control;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.Control;
-            dtEstoque.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.BackColor = SystemColors.Control;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            dataGridViewCellStyle6.ForeColor = SystemColors.Control;
+            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Control;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.Control;
+            dtEstoque.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
             dtEstoque.RowHeadersVisible = false;
             dtEstoque.RowTemplate.Height = 75;
             dtEstoque.RowTemplate.ReadOnly = true;
@@ -617,10 +617,10 @@
             // 
             // ktbPesquisar
             // 
-            ktbPesquisar.Location = new Point(966, 54);
+            ktbPesquisar.Location = new Point(871, 54);
             ktbPesquisar.Name = "ktbPesquisar";
             ktbPesquisar.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
-            ktbPesquisar.Size = new Size(134, 29);
+            ktbPesquisar.Size = new Size(229, 29);
             ktbPesquisar.StateActive.Back.Color1 = Color.FromArgb(242, 241, 242);
             ktbPesquisar.StateActive.Border.Color1 = Color.FromArgb(224, 224, 224);
             ktbPesquisar.StateActive.Border.Color2 = Color.FromArgb(224, 224, 224);

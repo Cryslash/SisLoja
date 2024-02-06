@@ -158,7 +158,7 @@
             dtVendas.RowTemplate.ReadOnly = true;
             dtVendas.RowTemplate.Resizable = DataGridViewTriState.False;
             dtVendas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dtVendas.Size = new Size(1066, 212);
+            dtVendas.Size = new Size(905, 230);
             dtVendas.StandardTab = true;
             dtVendas.TabIndex = 65;
             dtVendas.Click += dtVendas_Click;
@@ -193,7 +193,7 @@
             // 
             kbtnTrocar.Cursor = Cursors.Hand;
             kbtnTrocar.Enabled = false;
-            kbtnTrocar.Location = new Point(587, 602);
+            kbtnTrocar.Location = new Point(242, 602);
             kbtnTrocar.Name = "kbtnTrocar";
             kbtnTrocar.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
             kbtnTrocar.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
@@ -231,7 +231,7 @@
             // 
             kbtnCancelar.Cursor = Cursors.Hand;
             kbtnCancelar.Enabled = false;
-            kbtnCancelar.Location = new Point(782, 602);
+            kbtnCancelar.Location = new Point(393, 602);
             kbtnCancelar.Name = "kbtnCancelar";
             kbtnCancelar.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
             kbtnCancelar.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
@@ -269,7 +269,7 @@
             // 
             kbtnConfirmar.Cursor = Cursors.Hand;
             kbtnConfirmar.Enabled = false;
-            kbtnConfirmar.Location = new Point(927, 602);
+            kbtnConfirmar.Location = new Point(544, 602);
             kbtnConfirmar.Name = "kbtnConfirmar";
             kbtnConfirmar.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
             kbtnConfirmar.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
@@ -307,7 +307,7 @@
             // 
             kbtnEstornar.Cursor = Cursors.Hand;
             kbtnEstornar.Enabled = false;
-            kbtnEstornar.Location = new Point(397, 602);
+            kbtnEstornar.Location = new Point(994, 227);
             kbtnEstornar.Name = "kbtnEstornar";
             kbtnEstornar.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
             kbtnEstornar.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);
@@ -466,7 +466,7 @@
             // 
             kbtnCupom.Cursor = Cursors.Hand;
             kbtnCupom.Enabled = false;
-            kbtnCupom.Location = new Point(246, 602);
+            kbtnCupom.Location = new Point(994, 169);
             kbtnCupom.Name = "kbtnCupom";
             kbtnCupom.OverrideDefault.Back.Color1 = Color.FromArgb(37, 77, 113);
             kbtnCupom.OverrideDefault.Back.Color2 = Color.FromArgb(37, 77, 113);

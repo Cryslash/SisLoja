@@ -111,7 +111,8 @@ namespace SisLoja.UI
 
             numitens = 0;
             ConfirmaPagamento = 0;
-            numparcelas = 1;
+            //numparcelas = 1;
+            dadosvenda.NumParcelas = 1; //<---
             valortotal = 0;
             valordesconto = 0;
         }
@@ -342,8 +343,10 @@ namespace SisLoja.UI
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     FrmPagamento fpag = new FrmPagamento();
-                    fpag.tipopagamento = dadosvenda.TipoPagamento;
-                    if (numparcelas <= 3)
+                    //fpag.tipopagamento = dadosvenda.TipoPagamento;
+                    fpag.dadosvenda = dadosvenda;//<---
+                    //if (numparcelas <= 3)
+                    if (dadosvenda.NumParcelas <= 3) //<---
                     {
                         fpag.valortotal = valortotal - valordesconto;
                     }
@@ -377,10 +380,11 @@ namespace SisLoja.UI
             dadosvenda.Data = DateTime.Now;
             dadosvenda.ValorVenda = Convert.ToDecimal(valortotal);
             dadosvenda.Descontos = valordesconto;
-            if (numparcelas == 1)
+            //if (numparcelas == 1)
+            if (dadosvenda.NumParcelas == 1) //<---
                 dadosvenda.NumParcelas = 0;
-            else
-                dadosvenda.NumParcelas = numparcelas;
+            //else                                        //<---
+            //    dadosvenda.NumParcelas = numparcelas;   //<---
             BLL.GravarVendaDAL(dadosvenda, listaprodutos);
             ImprimirCupom();
             MessageBox.Show("Venda Realizada com Sucesso.", "Mensagem do Sistema.", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -452,7 +456,7 @@ namespace SisLoja.UI
             {
                 cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
                 cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(valordesconto));
-                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - valordesconto));
+                cupomBuilder.AppendLine("Valor Final:           R$ " + Convert.ToString(valortotal - valordesconto));
                 cupomBuilder.AppendLine("Valor Pago:         R$ " + Convert.ToString(dadosvenda.ValorPago));
                 cupomBuilder.AppendLine("Troco:              R$ " + Convert.ToString(dadosvenda.ValorPago + valordesconto - valortotal));
             }
@@ -461,28 +465,30 @@ namespace SisLoja.UI
                 cupomBuilder.AppendLine("Forma de pagamento:     Pix");
                 cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
                 cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(valordesconto));
-                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - valordesconto));
+                cupomBuilder.AppendLine("Valor Final:           R$ " + Convert.ToString(valortotal - valordesconto));
             }
             if (dadosvenda.TipoPagamento == 3)
             {
                 cupomBuilder.AppendLine("Forma de pagamento:     Crédito à vista");
                 cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
                 cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(valordesconto));
-                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - valordesconto));
+                cupomBuilder.AppendLine("Valor Final:           R$ " + Convert.ToString(valortotal - valordesconto));
             }
             if (dadosvenda.TipoPagamento == 4)
             {
                 cupomBuilder.AppendLine("Forma de pagamento:     Crédito parcelado");
                 cupomBuilder.AppendLine("Total:            R$ " + Convert.ToString(valortotal));
-                cupomBuilder.AppendLine("Número de parcelas: x" + numparcelas);
-                cupomBuilder.AppendLine("Valor da parcela: R$ " + Convert.ToString(Math.Round(valortotal / fVendas.numparcelas, 2)));
+                //cupomBuilder.AppendLine("Número de parcelas: x" + numparcelas);
+                cupomBuilder.AppendLine("Número de parcelas: x" + dadosvenda.NumParcelas); //<---
+                //cupomBuilder.AppendLine("Valor da parcela: R$ " + Convert.ToString(Math.Round(valortotal / fVendas.numparcelas, 2)));
+                cupomBuilder.AppendLine("Valor da parcela: R$ " + Convert.ToString(Math.Round(valortotal / dadosvenda.NumParcelas, 2))); //<---
             }
             if (dadosvenda.TipoPagamento == 5)
             {
                 cupomBuilder.AppendLine("Forma de pagamento:     Débito");
                 cupomBuilder.AppendLine("Total sem Desc.:  R$ " + Convert.ToString(valortotal));
                 cupomBuilder.AppendLine("Descontos:            R$ " + Convert.ToString(valordesconto));
-                cupomBuilder.AppendLine("Valor Final:          R$ " + Convert.ToString(valortotal - valordesconto));
+                cupomBuilder.AppendLine("Valor Final:           R$ " + Convert.ToString(valortotal - valordesconto));
             }
 
             cupomBuilder.AppendLine("");

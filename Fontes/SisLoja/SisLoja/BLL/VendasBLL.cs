@@ -33,6 +33,11 @@ namespace SisLoja
             DAL.GravarVenda(dadosvenda, listaprodutos);
         }
 
+        public void Atualizar_VendaDAL(modeloVenda dadosvenda)
+        {
+            DAL.Atualizar_Venda(dadosvenda);
+        }
+
         public DataTable CarregarVendasDAL()
         {
             DataTable dt = DAL.CarregarVendas();
