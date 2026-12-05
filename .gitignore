@@ -1,1 +1,6 @@
-/Fontes/SisLoja/SisLoja/bin/
+# Visual Studio / .NET
+.vs/
+**/bin/
+*.user
+*.suo
+*.cache
